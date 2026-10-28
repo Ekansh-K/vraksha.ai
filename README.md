@@ -1,129 +1,238 @@
-# CropCare
+# Vraksha.ai
 
-Research software for classifying 19 leaf conditions across tomato, potato,
-maize and bell pepper. The current work focuses on field-image generalization,
-verified data and evaluation. Mobile, AWS and compression are deferred. User photo
-submission and expert-correction app features are excluded.
+CropCare is the research implementation in this repository. It classifies 19 leaf
+conditions across tomato, potato, maize and bell pepper. This is a research
+prototype, with no model approved for operational diagnosis.
 
-This is a research prototype. No model is promoted for operational diagnosis.
-Accepted-diagnosis coverage remains zero under the current evidence checks.
+## Choose how to work
 
-## Repository layout
+| What you want to do | What you need |
+| --- | --- |
+| Read code, change code or run software tests | Git repository and Python environment |
+| Run the preserved classifier on your photographs | Code and the model package |
+| Train or compare models locally | Code and both image packages; models for reference comparisons |
+| Experiment in a Kaggle notebook | Code and attached Kaggle inputs; no local image download required |
 
-```text
-cropcare/
-  src/cropcare/       Classification, training, inference and data/evaluation tools
-  tests/             Software and integration tests
-  scripts/           Versioned research runners and audits
-  docs/              Data organization and preserved experiment history
-  reports/           Aggregate evidence suitable for Git
-  datasets.json      Local data locations, source roles and protected cohorts
-  models.json        Model identities and local paths, without weights
-archive/notebooks/   Two historical SVM notebook variants with outputs removed
-tools/               Research-summary export and Git-readiness checks
-```
+The Git repository contains code, tests, research runners and aggregate reports.
+Datasets, weights, environments and experiment outputs are excluded from Git.
 
-Datasets, downloaded archives, checkpoints, feature arrays, private source-owner
-records and environments are local files excluded from Git. Existing frozen
-experiments remain under `cropcare/artifacts`; datasets are grouped under
-`cropcare/data`. Ignored compatibility links preserve historical local paths.
-See [data organization](cropcare/docs/data-layout.md) before moving evidence.
+## Set up the code locally
 
-## Set up a fresh clone
-
-Python 3.10 is the tested environment. The existing workstation environment is
-already in `cropcare/.venv`; retain it when continuing local work.
+Accept your repository invitation and authenticate Git with your GitHub account.
+The repository is private. These commands use Bash on Linux or macOS. On Windows,
+use WSL for these commands.
 
 ```bash
+git clone https://github.com/Ekansh-K/vraksha.ai.git
+cd vraksha.ai
 python3.10 -m venv cropcare/.venv
+cropcare/.venv/bin/python -m pip install --upgrade pip
 cropcare/.venv/bin/python -m pip install -e './cropcare[baseline,foundation,dev]'
-cropcare/.venv/bin/python -m pytest cropcare/tests -q
+cropcare/.venv/bin/python -m pytest cropcare/tests tools/tests -q
 cropcare/.venv/bin/cropcare --help
 ```
 
-Model fitting and inference need separately obtained data and model files.
-A source-only clone can run the software tests without the local datasets.
-Use the [package guide](cropcare/README.md) for data preparation and inference.
+Python 3.10 is the tested project environment. Keep an existing working environment
+when resuming local research. Software tests use synthetic fixtures, so you can run
+them before downloading images or weights. They do not measure field accuracy.
 
-## Download shared research assets
+## Choose the Kaggle packages
 
-The [public asset registry](cropcare/public-assets.json) records Kaggle package
-versions, publication checks and file hashes. Images and model weights stay outside
-Git. The source licenses are preserved in separate packages.
+Use version 2 of the packages below. They preserve source licenses separately.
 
-Kaggle can expose a new version's individual files before its whole-download ZIP.
-If a download reports `No gcs url found`, retry after Kaggle supplies that archive.
-The registry records file-level checks separately from full-download verification.
+| Public package | Contents |
+| --- | --- |
+| [PlantVillage development](https://www.kaggle.com/datasets/ekanshkhullar/cropcare-plantvillage-19-development/versions/2) | 21,083 unique images, labels and training/development roles |
+| [Field training/development](https://www.kaggle.com/datasets/ekanshkhullar/cropcare-field-training-development/versions/2) | 4,448 unique images from qualified PlantDoc, Bangladesh maize/tomato, Indonesian potato and Irish potato subsets |
+| [Preserved research models](https://www.kaggle.com/datasets/ekanshkhullar/cropcare-preserved-research-models/versions/2) | Teacher, potato correction and supplied-crop head |
 
-After installing the Kaggle CLI and configuring your own account, download the
-data packages into ignored local directories:
+The two image packages cover all 19 conditions together. They contain 25,531 unique
+image files. Manifest row counts are higher because some rows share image bytes.
+
+These are qualified sharing subsets, not every dataset or artifact used in past
+experiments. Protected evaluation data, quarantined candidates and sources with
+unresolved redistribution permission are excluded. The packages cannot reproduce
+the teacher's exact training collection. See the
+[asset registry](cropcare/public-assets.json) for hashes and verification status.
+
+## Download and verify assets locally
+
+### Install and authenticate the Kaggle CLI
+
+The current [official Kaggle CLI](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md)
+requires Python 3.11 or newer. Install it in a separate environment so the project's
+Python 3.10 environment stays intact. Substitute `python3.12` or another supported
+version if needed. Run these commands from the repository root:
 
 ```bash
-kaggle datasets download -d ekanshkhullar/cropcare-plantvillage-19-development/2 -p cropcare/data/team/plantvillage --unzip
-kaggle datasets download -d ekanshkhullar/cropcare-field-training-development/2 -p cropcare/data/team/field --unzip
-python3 tools/restore_public_data.py cropcare/data/team/plantvillage --output cropcare/artifacts/team/plantvillage-local.csv
-python3 tools/restore_public_data.py cropcare/data/team/field --output cropcare/artifacts/team/field-local.csv
+python3.11 -m venv scratch/kaggle-cli-env
+scratch/kaggle-cli-env/bin/python -m pip install --upgrade kaggle
+KAGGLE="$PWD/scratch/kaggle-cli-env/bin/kaggle"
+"$KAGGLE" --help
+"$KAGGLE" auth login
 ```
 
-The restore tool checks package and image hashes, extracts the image archives and
-writes new machine-local manifests. It preserves the published relative manifests
-and the original study identities. Existing files with different bytes are rejected.
-The two manifests can be read together for a new study, retaining their existing
-training/development roles and duplicate groups. They are not exact replacements
-for the original teacher's training manifest.
+Sign in to your own Kaggle account when the browser opens. For a terminal without
+a browser, use `"$KAGGLE" auth login --no-launch-browser` and open the printed link.
+See [Kaggle authentication](https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/auth.md)
+for token-file and legacy `kaggle.json` alternatives. Keep credentials outside the
+repository and never paste them into notebook cells or commit them.
 
-Download the preserved research models separately:
+The `KAGGLE` variable lasts for the current shell session. Set it again after
+opening a new terminal, and run the following commands from the repository root.
+
+### Download the image packages
+
+Skip this step if you only need prediction with an existing model.
 
 ```bash
-kaggle datasets download -d ekanshkhullar/cropcare-preserved-research-models/2 -p cropcare/artifacts/team/models --unzip
-cropcare/.venv/bin/cropcare predict --bundle cropcare/artifacts/team/models/teacher.pt --image /path/to/photo.jpg
+"$KAGGLE" datasets download -d ekanshkhullar/cropcare-plantvillage-19-development/2 -p cropcare/data/team/plantvillage --unzip
+"$KAGGLE" datasets download -d ekanshkhullar/cropcare-field-training-development/2 -p cropcare/data/team/field --unzip
+cropcare/.venv/bin/python tools/restore_public_data.py cropcare/data/team/plantvillage --output cropcare/artifacts/team/plantvillage-local.csv
+cropcare/.venv/bin/python tools/restore_public_data.py cropcare/data/team/field --output cropcare/artifacts/team/field-local.csv
 ```
 
-The public data excludes protected cohorts, test rows, quarantined candidates and
-sources with unresolved redistribution permission. Rejected checkpoints, feature
-caches and machine-bound calibration specifications remain local. See
-[data organization](cropcare/docs/data-layout.md) for the boundaries.
+Each restore command must report `"verified": true`. The helper verifies package
+and image hashes and writes a new manifest with paths for your computer. It handles
+Kaggle's expanded image directories as well as original source ZIPs. It preserves
+the published manifest and rejects an existing output manifest. Use a new output
+name for another restore.
 
-## Current evidence and priorities
+If Kaggle returns `No gcs url found`, its whole-download ZIP is unavailable. Do not
+treat a partial download as complete. Retry later or use the notebook input method
+below. The registry distinguishes individual-file checks from full ZIP verification.
+Allow several GB for the downloaded and extracted images.
 
-The [condition table](cropcare/reports/condition-summary.csv) covers every supported
-condition. [Source support](cropcare/reports/condition-support.csv) distinguishes
-file records from duplicate groups and the teacher's actual sampling.
-[Detailed metrics](cropcare/reports/condition-metrics.csv) separate automatic crop
-classification from known-crop diagnostics. The
-[evidence summary](cropcare/reports/evidence-summary.json) records limitations.
+### Download models and try prediction
 
-The teacher's original field development accuracy is 86.54%, with macro F1 0.7348
-over 16 represented conditions. Healthy bell pepper, tomato target spot and
-spider mites have no original field development support. These are repeatedly
-inspected development results, not independent northern India field reliability.
+```bash
+"$KAGGLE" datasets download -d ekanshkhullar/cropcare-preserved-research-models/2 -p cropcare/artifacts/team/models --unzip
+cropcare/.venv/bin/cropcare predict --bundle cropcare/artifacts/team/models/teacher.pt --image /path/to/leaf.jpg
+```
 
-Prioritize weak tomato conditions, verified healthy bell-pepper data and maize
-generalization. Preserve the potato correction and independently confirm its
-gains, including the remaining late-blight regression. Separate calibration fitting,
-policy selection and final evaluation. Choose the highest coverage passing the
-error and evidence checks without a fixed coverage floor.
+Replace `/path/to/leaf.jpg` with an existing photograph. The preserved model's
+acceptance threshold is 1.01, so it abstains from accepted diagnoses. Successful
+inference does not establish that the model is ready for farmers.
 
-The [research history](cropcare/docs/research-history.md) preserves completed
-experiments and their rejected results. Historical potato gains and passing tests
-do not establish readiness across all crops.
+## Work in a Kaggle notebook instead
 
-## Check the files before a Git upload
+You do not need the local Kaggle CLI for this route. Kaggle mounts attached inputs
+under `/kaggle/input`; save new manifests, checkpoints and outputs under
+`/kaggle/working`.
+
+### Put the code in the notebook
+
+Because GitHub access is private, one option is to export the committed code from
+your local clone:
+
+```bash
+mkdir -p scratch
+git archive --format=zip --output=scratch/vraksha-ai-source.zip HEAD
+```
+
+Create a private Kaggle dataset from this source ZIP and attach it to a private
+notebook through **Add Input**. Kaggle expands the uploaded ZIP. The archive contains
+committed files only, so commit intended changes before exporting. An authorized
+private GitHub checkout is another option. Never put a token in a clone URL or cell.
+
+Enable notebook Internet access for dependency installation. In a Python cell,
+copy the expanded source into the writable working directory:
+
+```python
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+roots = [
+    p.parent.parent
+    for p in Path("/kaggle/input").rglob("pyproject.toml")
+    if p.parent.name == "cropcare"
+    and (p.parent.parent / "tools/restore_public_data.py").is_file()
+]
+assert len(roots) == 1, "Attach exactly one expanded Vraksha.ai source package"
+code = Path("/kaggle/working/vraksha.ai")
+shutil.copytree(roots[0], code)
+subprocess.run(
+    [sys.executable, "-m", "pip", "install", "-e", f"{code}/cropcare[foundation,dev]"],
+    check=True,
+)
+```
+
+Run this setup once in a fresh session. If pip requests a kernel restart, restart
+before continuing and reimport the modules. Kaggle's Python and GPU environment can
+differ from the locally tested environment. Check dependencies before a long run.
+
+### Attach images and create notebook-local manifests
+
+In **Add Input**, search for the two image packages listed above and select version
+2. You can also attach them programmatically with the
+[official KaggleHub integration](https://github.com/Kaggle/kagglehub/blob/main/README.md),
+which mounts inputs inside Kaggle instead of downloading them to your computer:
+
+```python
+from pathlib import Path
+import subprocess
+import sys
+import kagglehub
+
+code = Path("/kaggle/working/vraksha.ai")
+packages = {
+    "plantvillage": "cropcare-plantvillage-19-development",
+    "field": "cropcare-field-training-development",
+}
+for name, slug in packages.items():
+    package = kagglehub.dataset_download(f"ekanshkhullar/{slug}/versions/2")
+    subprocess.run(
+        [sys.executable, str(code / "tools/restore_public_data.py"), package,
+         "--no-extract", "--output",
+         f"/kaggle/working/cropcare-manifests/{name}-local.csv"],
+        check=True,
+    )
+```
+
+`--no-extract` verifies Kaggle's already expanded, read-only images without writing
+to the input mount. Both commands must report `"verified": true`. Output manifests
+must have new names if you rerun restoration in the same session.
+
+For a reference-model comparison or prediction, attach the model package too:
+
+```python
+models = Path(kagglehub.dataset_download(
+    "ekanshkhullar/cropcare-preserved-research-models/versions/2"
+))
+print(models / "teacher.pt")
+```
+
+Keep the notebook private if it contains private code or research outputs. Use
+Kaggle's saved notebook outputs or download your working outputs to retain a run.
+This guide does not start a training job or reserve a GPU.
+
+## Start a new experiment
+
+Use the generated manifests as inputs for a new study. Retain their `train` and
+`val` roles, labels, source attribution and duplicate groups. Choose a new output
+directory under `cropcare/artifacts` locally or `/kaggle/working` in a notebook.
+Do not overwrite historical studies or combine protected data with training data.
+
+The [training and evaluation guide](cropcare/README.md) documents commands and
+research requirements. Its examples run from `cropcare/`, while this README's
+local commands run from the repository root. Historical SVM notebooks in
+`archive/notebooks` are predecessors, not the current 19-condition pipeline.
+
+For further context, use the [data guide](cropcare/docs/data-layout.md),
+[model registry](cropcare/models.json), [condition reports](cropcare/reports/condition-summary.csv)
+and [research history](cropcare/docs/research-history.md). Current results are
+repeatedly inspected development evidence, not independent field reliability.
+
+Before committing changes, run:
 
 ```bash
 python3 tools/check_repository.py
+git status --short
 ```
 
-This inspects the prospective Git snapshot with a temporary index. It checks for
-local data, model binaries, nested repositories, oversized files, notebook outputs
-and common credential formats. It does not commit, upload or change the real index.
-The report is saved locally in `scratch/cleanup/git-readiness.json`.
-
-To refresh aggregate reports from verified local evidence:
-
-```bash
-python3 tools/export_research_summary.py
-```
-
-The exporter copies aggregate metrics and model/data fingerprints. It does not
-export photographs, model weights, per-photo review records or correspondence.
+The guard inspects files without committing or uploading them. Keep datasets in
+`cropcare/data`, models and experiment outputs in `cropcare/artifacts`, and temporary
+files in `scratch`. Those directories are ignored by Git. Never add them with
+`git add -f`.
