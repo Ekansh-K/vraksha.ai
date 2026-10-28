@@ -1,0 +1,56 @@
+{
+  "models": [
+    {
+      "name": "teacher",
+      "path": "cropcare/artifacts/adaptation-pilot/confirmation/adapt-dino-9c84e9d6d28c.pt",
+      "sha256": "08ac410f8e2deb885f6e1f71baf9727ad45b7c36e4e532f415d6f81cd5053f31",
+      "role": "Automatic joint research reference",
+      "included_in_git": false,
+      "promoted": false,
+      "public_download": {
+        "dataset": "ekanshkhullar/cropcare-preserved-research-models",
+        "version": 2,
+        "file": "teacher.pt",
+        "url": "https://www.kaggle.com/datasets/ekanshkhullar/cropcare-preserved-research-models/versions/2"
+      }
+    },
+    {
+      "name": "potato-correction",
+      "path": "cropcare/artifacts/potato-conditional-comparison/potato_added.residual.npz",
+      "sha256": "8007832c5fbb1427021b89e71c02c70dfd8501821e6df5075592bb29e1bf88c0",
+      "role": "Conditional potato correction; late-blight development regression remains",
+      "included_in_git": false,
+      "promoted": false,
+      "public_download": {
+        "dataset": "ekanshkhullar/cropcare-preserved-research-models",
+        "version": 2,
+        "file": "potato-correction.npz",
+        "url": "https://www.kaggle.com/datasets/ekanshkhullar/cropcare-preserved-research-models/versions/2"
+      }
+    },
+    {
+      "name": "supplied-crop-head",
+      "path": "cropcare/artifacts/supplied-crop-diagnostic/supplied_potato.head.npz",
+      "sha256": "73f686b51ab90f16f033852ef40bbec3aaa8eebb999c552c99b2f76fa48641cc",
+      "role": "Known-crop development diagnostic; not observed user performance",
+      "included_in_git": false,
+      "promoted": false,
+      "public_download": {
+        "dataset": "ekanshkhullar/cropcare-preserved-research-models",
+        "version": 2,
+        "file": "supplied-crop-head.npz",
+        "url": "https://www.kaggle.com/datasets/ekanshkhullar/cropcare-preserved-research-models/versions/2"
+      }
+    },
+    {
+      "name": "supplied-crop-specification",
+      "path": "cropcare/artifacts/supplied-crop-calibration/model.json",
+      "sha256": "4c212bda4ffa66f43f0560584fad3ec3f96f6e36991ee9dad1a553edd2070ee1",
+      "role": "Machine-bound local calibration specification; not a portable deployment bundle",
+      "included_in_git": false,
+      "promoted": false
+    }
+  ],
+  "accepted_coverage": 0,
+  "weights_published": true
+}

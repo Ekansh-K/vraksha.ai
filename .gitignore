@@ -1,0 +1,51 @@
+# Local datasets, frozen experiments, source evidence and historical work.
+/scratch/
+/cropcare/data/
+/cropcare/artifacts/
+
+# Compatibility links for preserved local paths. Never publish nested repositories.
+/PlantVillage-Dataset
+/gpu-svm
+/thundersvm
+/tomato_svm_project/
+
+# Unrelated user presentation; preserve locally outside the CropCare snapshot.
+/Custom_ray_tracing_HPC_v2.pptx
+
+# Machine-specific environments, editor settings and generated files.
+**/.venv/
+/.vscode/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.ipynb_checkpoints/
+**/*.egg-info/
+**/build/
+**/dist/
+/archive/notebooks/output/
+
+# Model weights, feature caches and downloaded archives belong in local storage.
+*.pt
+*.pth
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+*.tflite
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Credentials and private correspondence.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.eml
+kaggle.json
+access_token

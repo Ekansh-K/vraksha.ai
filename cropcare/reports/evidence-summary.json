@@ -1,0 +1,1167 @@
+{
+  "recipe": "aggregate-research-export-v1",
+  "assessment_sha256": "e7d65c64bbd17dfd26014e56342397e3d8c18aeb4789f15a5f46d9add47f06fd",
+  "conditions_supported": 19,
+  "crops": [
+    "tomato",
+    "potato",
+    "maize",
+    "pepper"
+  ],
+  "original_field_conditions_measured": 16,
+  "automatic_teacher_original_field": {
+    "support": 743,
+    "accuracy": 0.8654104979811574,
+    "macro_f1": 0.7347868474489232,
+    "crops": {
+      "maize": {
+        "support": 453,
+        "accuracy": 0.9293598233995585,
+        "macro_f1": 0.9205621606013195,
+        "accuracy_95_wilson": [
+          0.9019776862052722,
+          0.9495209513969076
+        ],
+        "healthy": {
+          "support": 117,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "accuracy_95_wilson": [
+            0.9682096231761248,
+            1.0
+          ]
+        },
+        "diseased": {
+          "support": 336,
+          "accuracy": 0.9047619047619048,
+          "macro_f1": 0.9141632020868998,
+          "accuracy_95_wilson": [
+            0.8686430816578757,
+            0.9317297979425027
+          ]
+        }
+      },
+      "pepper": {
+        "support": 10,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "accuracy_95_wilson": [
+          0.7224598312333834,
+          1.0
+        ],
+        "healthy": {
+          "support": 0,
+          "accuracy": null,
+          "macro_f1": null
+        },
+        "diseased": {
+          "support": 10,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "accuracy_95_wilson": [
+            0.7224598312333834,
+            1.0
+          ]
+        }
+      },
+      "potato": {
+        "support": 86,
+        "accuracy": 0.7790697674418605,
+        "macro_f1": 0.6697722567287784,
+        "accuracy_95_wilson": [
+          0.6805215998574408,
+          0.8537520551086328
+        ],
+        "healthy": {
+          "support": 47,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "accuracy_95_wilson": [
+            0.9244398288016114,
+            1.0
+          ]
+        },
+        "diseased": {
+          "support": 39,
+          "accuracy": 0.5128205128205128,
+          "macro_f1": 0.5046583850931677,
+          "accuracy_95_wilson": [
+            0.3619910864569657,
+            0.661350712168669
+          ]
+        }
+      },
+      "tomato": {
+        "support": 194,
+        "accuracy": 0.7474226804123711,
+        "macro_f1": 0.6651474734820373,
+        "accuracy_95_wilson": [
+          0.681883118525095,
+          0.8033535556627401
+        ],
+        "healthy": {
+          "support": 80,
+          "accuracy": 0.975,
+          "macro_f1": 0.9873417721518988,
+          "accuracy_95_wilson": [
+            0.9133539994467789,
+            0.9931172511018748
+          ]
+        },
+        "diseased": {
+          "support": 114,
+          "accuracy": 0.5877192982456141,
+          "macro_f1": 0.62919297660246,
+          "accuracy_95_wilson": [
+            0.49593691926246675,
+            0.6737824328169348
+          ]
+        }
+      }
+    },
+    "healthy": {
+      "support": 244,
+      "accuracy": 0.9918032786885246,
+      "macro_f1": 0.9957805907172995,
+      "accuracy_95_wilson": [
+        0.9706111117514494,
+        0.9977493249145503
+      ]
+    },
+    "diseased": {
+      "support": 499,
+      "accuracy": 0.8036072144288577,
+      "macro_f1": 0.6846155054922394,
+      "accuracy_95_wilson": [
+        0.7664867059059555,
+        0.8360887373350174
+      ]
+    },
+    "binary_health_status": {
+      "accuracy": 0.9771197846567967,
+      "diseased_predicted_healthy": 15,
+      "healthy_predicted_diseased": 2
+    },
+    "wrong_crop": 12
+  },
+  "development_correction_comparisons": {
+    "automatic_retained": {
+      "matched_control": "automatic_teacher",
+      "by_cohort": {
+        "old_field": {
+          "per_condition": {
+            "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+              "support": 243,
+              "before_correct": 219,
+              "after_correct": 219,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Common_rust_": {
+              "support": 45,
+              "before_correct": 37,
+              "after_correct": 37,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Northern_Leaf_Blight": {
+              "support": 48,
+              "before_correct": 48,
+              "after_correct": 48,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___healthy": {
+              "support": 117,
+              "before_correct": 117,
+              "after_correct": 117,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 10,
+              "before_correct": 10,
+              "after_correct": 10,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Potato___Early_blight": {
+              "support": 20,
+              "before_correct": 5,
+              "after_correct": 6,
+              "recall_change": 0.04999999999999999,
+              "regression": false
+            },
+            "Potato___Late_blight": {
+              "support": 19,
+              "before_correct": 15,
+              "after_correct": 15,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___healthy": {
+              "support": 47,
+              "before_correct": 47,
+              "after_correct": 47,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 23,
+              "before_correct": 7,
+              "after_correct": 7,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Early_blight": {
+              "support": 12,
+              "before_correct": 6,
+              "after_correct": 6,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Late_blight": {
+              "support": 19,
+              "before_correct": 14,
+              "after_correct": 14,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 15,
+              "before_correct": 8,
+              "after_correct": 8,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 27,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Target_Spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 12,
+              "before_correct": 11,
+              "after_correct": 11,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Tomato_mosaic_virus": {
+              "support": 6,
+              "before_correct": 4,
+              "after_correct": 4,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___healthy": {
+              "support": 80,
+              "before_correct": 78,
+              "after_correct": 78,
+              "recall_change": 0.0,
+              "regression": false
+            }
+          },
+          "paired": {
+            "accuracy": {
+              "groups": 743,
+              "accuracy_change": 0.0013458950201884253,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.004037685060565276
+              ],
+              "corrected_errors": 1,
+              "new_errors": 0,
+              "note": "Conditional on these development groups; not independent field evidence"
+            },
+            "macro_f1": {
+              "change": 0.004213581984517933,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.01337457429312527
+              ],
+              "resamples": 1000,
+              "seed": 2026,
+              "note": "Conditional development-group bootstrap with fixed represented labels; excludes model-selection and regional uncertainty"
+            }
+          }
+        },
+        "added_potato": {
+          "per_condition": {
+            "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Corn_(maize)___Common_rust_": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Corn_(maize)___Northern_Leaf_Blight": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Corn_(maize)___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Pepper,_bell___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Potato___Early_blight": {
+              "support": 35,
+              "before_correct": 17,
+              "after_correct": 21,
+              "recall_change": 0.11428571428571427,
+              "regression": false
+            },
+            "Potato___Late_blight": {
+              "support": 47,
+              "before_correct": 42,
+              "after_correct": 40,
+              "recall_change": -0.04255319148936165,
+              "regression": true
+            },
+            "Potato___healthy": {
+              "support": 39,
+              "before_correct": 31,
+              "after_correct": 33,
+              "recall_change": 0.05128205128205132,
+              "regression": false
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Early_blight": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Late_blight": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Target_Spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Tomato_mosaic_virus": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            }
+          },
+          "paired": {
+            "accuracy": {
+              "groups": 121,
+              "accuracy_change": 0.03305785123966942,
+              "paired_bootstrap_95_interval": [
+                -0.008264462809917356,
+                0.08264462809917356
+              ],
+              "corrected_errors": 6,
+              "new_errors": 2,
+              "note": "Conditional on these development groups; not independent field evidence"
+            },
+            "macro_f1": {
+              "change": 0.04260005374120135,
+              "paired_bootstrap_95_interval": [
+                -0.0033917011641531655,
+                0.09779324461081533
+              ],
+              "resamples": 1000,
+              "seed": 2026,
+              "note": "Conditional development-group bootstrap with fixed represented labels; excludes model-selection and regional uncertainty"
+            }
+          }
+        },
+        "plantvillage": {
+          "per_condition": {
+            "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+              "support": 69,
+              "before_correct": 46,
+              "after_correct": 46,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Common_rust_": {
+              "support": 100,
+              "before_correct": 98,
+              "after_correct": 98,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Northern_Leaf_Blight": {
+              "support": 80,
+              "before_correct": 78,
+              "after_correct": 78,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___healthy": {
+              "support": 129,
+              "before_correct": 129,
+              "after_correct": 129,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 17,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___healthy": {
+              "support": 17,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___Early_blight": {
+              "support": 24,
+              "before_correct": 22,
+              "after_correct": 22,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___Late_blight": {
+              "support": 17,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___healthy": {
+              "support": 4,
+              "before_correct": 4,
+              "after_correct": 4,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 49,
+              "before_correct": 47,
+              "after_correct": 47,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Early_blight": {
+              "support": 25,
+              "before_correct": 20,
+              "after_correct": 20,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Late_blight": {
+              "support": 136,
+              "before_correct": 135,
+              "after_correct": 135,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 18,
+              "before_correct": 18,
+              "after_correct": 18,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 102,
+              "before_correct": 94,
+              "after_correct": 94,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 51,
+              "before_correct": 51,
+              "after_correct": 51,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Target_Spot": {
+              "support": 129,
+              "before_correct": 128,
+              "after_correct": 128,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 345,
+              "before_correct": 338,
+              "after_correct": 338,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Tomato_mosaic_virus": {
+              "support": 23,
+              "before_correct": 22,
+              "after_correct": 22,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___healthy": {
+              "support": 87,
+              "before_correct": 82,
+              "after_correct": 82,
+              "recall_change": 0.0,
+              "regression": false
+            }
+          },
+          "paired": {
+            "accuracy": {
+              "groups": 1422,
+              "accuracy_change": 0.0,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ],
+              "corrected_errors": 0,
+              "new_errors": 0,
+              "note": "Conditional on these development groups; not independent field evidence"
+            },
+            "macro_f1": {
+              "change": 0.0,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ],
+              "resamples": 1000,
+              "seed": 2026,
+              "note": "Conditional development-group bootstrap with fixed represented labels; excludes model-selection and regional uncertainty"
+            }
+          }
+        }
+      }
+    },
+    "supplied_potato": {
+      "matched_control": "supplied_teacher",
+      "by_cohort": {
+        "old_field": {
+          "per_condition": {
+            "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+              "support": 243,
+              "before_correct": 219,
+              "after_correct": 219,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Common_rust_": {
+              "support": 45,
+              "before_correct": 37,
+              "after_correct": 37,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Northern_Leaf_Blight": {
+              "support": 48,
+              "before_correct": 48,
+              "after_correct": 48,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___healthy": {
+              "support": 117,
+              "before_correct": 117,
+              "after_correct": 117,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 10,
+              "before_correct": 10,
+              "after_correct": 10,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Potato___Early_blight": {
+              "support": 20,
+              "before_correct": 7,
+              "after_correct": 8,
+              "recall_change": 0.050000000000000044,
+              "regression": false
+            },
+            "Potato___Late_blight": {
+              "support": 19,
+              "before_correct": 16,
+              "after_correct": 16,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___healthy": {
+              "support": 47,
+              "before_correct": 47,
+              "after_correct": 47,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 23,
+              "before_correct": 7,
+              "after_correct": 7,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Early_blight": {
+              "support": 12,
+              "before_correct": 6,
+              "after_correct": 6,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Late_blight": {
+              "support": 19,
+              "before_correct": 16,
+              "after_correct": 16,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 15,
+              "before_correct": 8,
+              "after_correct": 8,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 27,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Target_Spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 12,
+              "before_correct": 11,
+              "after_correct": 11,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Tomato_mosaic_virus": {
+              "support": 6,
+              "before_correct": 5,
+              "after_correct": 5,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___healthy": {
+              "support": 80,
+              "before_correct": 78,
+              "after_correct": 78,
+              "recall_change": 0.0,
+              "regression": false
+            }
+          },
+          "paired": {
+            "accuracy": {
+              "groups": 743,
+              "accuracy_change": 0.0013458950201884253,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.004037685060565276
+              ],
+              "corrected_errors": 1,
+              "new_errors": 0,
+              "note": "Conditional on these development groups; not independent field evidence"
+            },
+            "macro_f1": {
+              "change": 0.003977922672157463,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.012545372928437451
+              ],
+              "resamples": 1000,
+              "seed": 2026,
+              "note": "Conditional development-group bootstrap with fixed represented labels; excludes model-selection and regional uncertainty"
+            }
+          }
+        },
+        "added_potato": {
+          "per_condition": {
+            "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Corn_(maize)___Common_rust_": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Corn_(maize)___Northern_Leaf_Blight": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Corn_(maize)___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Pepper,_bell___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Potato___Early_blight": {
+              "support": 35,
+              "before_correct": 25,
+              "after_correct": 30,
+              "recall_change": 0.1428571428571428,
+              "regression": false
+            },
+            "Potato___Late_blight": {
+              "support": 47,
+              "before_correct": 43,
+              "after_correct": 41,
+              "recall_change": -0.04255319148936165,
+              "regression": true
+            },
+            "Potato___healthy": {
+              "support": 39,
+              "before_correct": 34,
+              "after_correct": 37,
+              "recall_change": 0.07692307692307687,
+              "regression": false
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Early_blight": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Late_blight": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Target_Spot": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___Tomato_mosaic_virus": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            },
+            "Tomato___healthy": {
+              "support": 0,
+              "before_correct": 0,
+              "after_correct": 0,
+              "recall_change": null,
+              "regression": false
+            }
+          },
+          "paired": {
+            "accuracy": {
+              "groups": 121,
+              "accuracy_change": 0.049586776859504134,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.10743801652892562
+              ],
+              "corrected_errors": 8,
+              "new_errors": 2,
+              "note": "Conditional on these development groups; not independent field evidence"
+            },
+            "macro_f1": {
+              "change": 0.05003601981189387,
+              "paired_bootstrap_95_interval": [
+                0.0018713252541533,
+                0.10642943122257834
+              ],
+              "resamples": 1000,
+              "seed": 2026,
+              "note": "Conditional development-group bootstrap with fixed represented labels; excludes model-selection and regional uncertainty"
+            }
+          }
+        },
+        "plantvillage": {
+          "per_condition": {
+            "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+              "support": 69,
+              "before_correct": 46,
+              "after_correct": 46,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Common_rust_": {
+              "support": 100,
+              "before_correct": 98,
+              "after_correct": 98,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___Northern_Leaf_Blight": {
+              "support": 80,
+              "before_correct": 78,
+              "after_correct": 78,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Corn_(maize)___healthy": {
+              "support": 129,
+              "before_correct": 129,
+              "after_correct": 129,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___Bacterial_spot": {
+              "support": 17,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Pepper,_bell___healthy": {
+              "support": 17,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___Early_blight": {
+              "support": 24,
+              "before_correct": 24,
+              "after_correct": 24,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___Late_blight": {
+              "support": 17,
+              "before_correct": 17,
+              "after_correct": 17,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Potato___healthy": {
+              "support": 4,
+              "before_correct": 4,
+              "after_correct": 4,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Bacterial_spot": {
+              "support": 49,
+              "before_correct": 47,
+              "after_correct": 47,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Early_blight": {
+              "support": 25,
+              "before_correct": 21,
+              "after_correct": 21,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Late_blight": {
+              "support": 136,
+              "before_correct": 135,
+              "after_correct": 135,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Leaf_Mold": {
+              "support": 18,
+              "before_correct": 18,
+              "after_correct": 18,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Septoria_leaf_spot": {
+              "support": 102,
+              "before_correct": 94,
+              "after_correct": 94,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Spider_mites Two-spotted_spider_mite": {
+              "support": 51,
+              "before_correct": 51,
+              "after_correct": 51,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Target_Spot": {
+              "support": 129,
+              "before_correct": 128,
+              "after_correct": 128,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+              "support": 345,
+              "before_correct": 338,
+              "after_correct": 338,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___Tomato_mosaic_virus": {
+              "support": 23,
+              "before_correct": 22,
+              "after_correct": 22,
+              "recall_change": 0.0,
+              "regression": false
+            },
+            "Tomato___healthy": {
+              "support": 87,
+              "before_correct": 82,
+              "after_correct": 82,
+              "recall_change": 0.0,
+              "regression": false
+            }
+          },
+          "paired": {
+            "accuracy": {
+              "groups": 1422,
+              "accuracy_change": 0.0,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ],
+              "corrected_errors": 0,
+              "new_errors": 0,
+              "note": "Conditional on these development groups; not independent field evidence"
+            },
+            "macro_f1": {
+              "change": 0.0,
+              "paired_bootstrap_95_interval": [
+                0.0,
+                0.0
+              ],
+              "resamples": 1000,
+              "seed": 2026,
+              "note": "Conditional development-group bootstrap with fixed represented labels; excludes model-selection and regional uncertainty"
+            }
+          }
+        }
+      }
+    }
+  },
+  "accepted_diagnosis_coverage": 0,
+  "candidate_promoted": false,
+  "actual_user_crop_observations": 0,
+  "evidence_limits": {
+    "crop_inputs": "Automatic teacher is the main comparison. Supplied arms use reference crop metadata as an optimistic oracle; zero actual user crop-input observations.",
+    "independence": "Development repeatedly inspected. PlantWild is an inspected web-image regression; CD&S is two maize diseases from the same collection. Neither establishes northern India/farm-independent reliability.",
+    "missing_support": "No recall/F1 estimate for absent conditions; high healthy accuracy cannot fill missing healthy bell-pepper support.",
+    "uncertainty": "Wilson/bootstrap intervals conditional on duplicate groups, not verified capture/farm clusters or model-selection uncertainty.",
+    "calibration": "No fitting or threshold selection here. Separate calibration-fit, policy-selection and final roles remain required; maximize coverage passing existing error/evidence checks with no percentage floor."
+  },
+  "independent_northern_india_performance_established": false,
+  "data_missing_or_unverified": [
+    "healthy bell-pepper field provenance",
+    "tomato target-spot numeric mapping",
+    "tomato spider-mite field support",
+    "independent capture identities",
+    "separate reviewed calibration and final cohorts"
+  ],
+  "protected_cohorts": [
+    {
+      "name": "PlantWild",
+      "sha256": "6d1975329c0c56dcf2bfe858efda1dfecf73a008df61125ec44fbfe90e3a8eeb",
+      "role": "Inspected regression only, excluded from training/selection"
+    },
+    {
+      "name": "CD&S reserved",
+      "sha256": "31faa46e4aea0da909d70ec8eb238eea905b166f56b284f6489fc9fe223511be",
+      "role": "Two maize diseases from an existing collection; excluded from training/selection"
+    }
+  ],
+  "new_four_crop_source_audits": {
+    "maize-up": {
+      "actual_files_rehashed": 12,
+      "verified_capture_groups": null,
+      "original_timestamp_files": 12,
+      "observed_original_days": 5,
+      "conflicting_label_duplicate_components": 0,
+      "exact_decoded_cross_label_conflicts": 0
+    },
+    "tomato-tlid": {
+      "actual_files_rehashed": 5083,
+      "verified_capture_groups": null,
+      "original_timestamp_files": 1156,
+      "observed_original_days": 56,
+      "conflicting_label_duplicate_components": 14,
+      "exact_decoded_cross_label_conflicts": 0
+    }
+  }
+}

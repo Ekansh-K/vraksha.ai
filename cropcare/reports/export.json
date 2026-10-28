@@ -1,0 +1,10 @@
+{
+  "recipe": "aggregate-research-export-v1",
+  "source_assessment_sha256": "e7d65c64bbd17dfd26014e56342397e3d8c18aeb4789f15a5f46d9add47f06fd",
+  "exports": {
+    "condition-metrics.csv": "3008b10d6cc02c7a02c2a967510505f04ef23c891c7c85f631eedfd299de8087",
+    "condition-summary.csv": "b757c86378ee26263665e48ff97391fa14ab6507d230727da340c847a527756c",
+    "condition-support.csv": "6870404c757f794bc8788b8d9b20b7825d3446f5e060182aa3a4bea731a5deb4",
+    "evidence-summary.json": "b03dfe7837e3075ecefbaeba9466bad48faf8baace1c364449ad6b75c2b484f4"
+  }
+}

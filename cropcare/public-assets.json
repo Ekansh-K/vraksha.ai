@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "kind": "plantvillage",
+      "dataset": "ekanshkhullar/cropcare-plantvillage-19-development",
+      "version": 2,
+      "url": "https://www.kaggle.com/datasets/ekanshkhullar/cropcare-plantvillage-19-development/versions/2",
+      "license": "CC-BY-SA-3.0",
+      "requested_visibility": "public",
+      "status": "verified_public_files_archive_pending",
+      "files": {
+        "LICENSE.txt": {
+          "sha256": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f",
+          "bytes": 22240
+        },
+        "README.md": {
+          "sha256": "c80e697fb7e9f95eb63b7956efe89efc79db2e9e0bcd6756232f576230823624",
+          "bytes": 2155
+        },
+        "manifest.csv": {
+          "sha256": "6f5e0ff9b460b40f828404e4238f5c2db722e33073192b1589768ef973d64977",
+          "bytes": 8282925
+        },
+        "plantvillage-images.zip": {
+          "sha256": "5eb0fae197ad6e093eaedf4d4e52a4a39a7da6e2e51ef90bb94a989feef0f2c4",
+          "bytes": 339650050
+        },
+        "restore_public_data.py": {
+          "sha256": "6113dfec2ee8ca5b9fc3f5b04690888982ae54826679274e1915bd1e7a10fbcb",
+          "bytes": 4726
+        },
+        "sources.json": {
+          "sha256": "ef852c9ef2964908ed5061f8f983f0319bb1528e871ddb694b2c299b3ab9f219",
+          "bytes": 436
+        },
+        "summary.json": {
+          "sha256": "e267e0d37cfa7d0195fe4be94cb5d6e905d59e56c52c1d7da8e1bee1482aee8d",
+          "bytes": 1832
+        },
+        "checksums.json": {
+          "sha256": "4473bff041d012e5391d260394ea36058e6a04d2431f8e101a9039754bfe0d34",
+          "bytes": 903
+        }
+      },
+      "data_summary": {
+        "rows": 21093,
+        "duplicate_groups": 11395,
+        "train_rows": 18441,
+        "development_rows": 2652,
+        "protected_overlap_rows_excluded": {
+          "plantvillage": 4
+        },
+        "archived_images_sha256_verified": 21083
+      },
+      "inventory_scope": "Uploaded payload files. Kaggle expands image ZIPs into source-images directories; per-image file hashes remain in manifest.csv.",
+      "upload_payload_bytes": 347965267,
+      "visibility": "public",
+      "verification": {
+        "public_without_credentials": true,
+        "version": 2,
+        "metadata_files_verified": [
+          "checksums.json",
+          "manifest.csv"
+        ],
+        "representative_image_files_verified": 19,
+        "representative_image_bytes_verified": 315005,
+        "pixels_scored": 0,
+        "all_local_archive_images_sha256_verified": 21083,
+        "full_archive_download_and_restore_verified": false,
+        "whole_archive_limit": "Kaggle HTTP404: No gcs url found; version-specific files are accessible",
+        "last_whole_archive_check": {
+          "checked_at_utc": "2026-10-28T00:34:24.484744+00:00",
+          "http": 404,
+          "content_type": "application/json",
+          "detail": "{\"code\":404,\"message\":\"No gcs url found\"}"
+        }
+      }
+    },
+    {
+      "kind": "field",
+      "dataset": "ekanshkhullar/cropcare-field-training-development",
+      "version": 2,
+      "url": "https://www.kaggle.com/datasets/ekanshkhullar/cropcare-field-training-development/versions/2",
+      "license": "CC-BY-4.0",
+      "requested_visibility": "public",
+      "status": "verified_public_files_archive_pending",
+      "files": {
+        "LICENSE.txt": {
+          "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+          "bytes": 18657
+        },
+        "README.md": {
+          "sha256": "78682cb8d5e7b190159d6897bd52be7e42c1c616a0785db7f5ab8e5af78eaf5c",
+          "bytes": 3617
+        },
+        "field_maize_bd-images.zip": {
+          "sha256": "a89d0c15c3f7dafe206a8901db44fb37b0549b54bd3bcd51807d37b62fd2d63a",
+          "bytes": 2096447595
+        },
+        "field_potato_id-images.zip": {
+          "sha256": "e0c888109808518472dafe1d3421c1053e4d423eb18f6838288648914b586613",
+          "bytes": 54628393
+        },
+        "field_tomato_bd-images.zip": {
+          "sha256": "97d9eaa65459b8e002f2e9130f090d12ccc49f92909a3d9a0934a3998a2a2f10",
+          "bytes": 556005230
+        },
+        "irish_potato-images.zip": {
+          "sha256": "40a04b5f45daba6c55d9d354b16be93ebfccbb412fe48a36d312611d7ca1e12e",
+          "bytes": 107073708
+        },
+        "manifest.csv": {
+          "sha256": "830ec5f9876257e41141034bd0c6812f4063d5542f6c89c116af4c2888ed3057",
+          "bytes": 1950735
+        },
+        "plantdoc-images.zip": {
+          "sha256": "301ea38dec9b9df0035a5555955fc4a003d5cbece1d6f3bf92d65d91822f7f65",
+          "bytes": 280121546
+        },
+        "restore_public_data.py": {
+          "sha256": "6113dfec2ee8ca5b9fc3f5b04690888982ae54826679274e1915bd1e7a10fbcb",
+          "bytes": 4726
+        },
+        "sources.json": {
+          "sha256": "ba0fb2b1ce8f81236b2d6437a37403b863b9b28efd4271655ae2fe5d869f343e",
+          "bytes": 1981
+        },
+        "summary.json": {
+          "sha256": "538f85e29e848d3b42821aefaadec3dde969c604bbdb6866b9edca9520e74cb0",
+          "bytes": 1723
+        },
+        "checksums.json": {
+          "sha256": "c3e21f0d0686eefc8e9623d7f52f83bc990f6ca1a369a765c9dc1e56dc5337de",
+          "bytes": 1472
+        }
+      },
+      "data_summary": {
+        "rows": 5102,
+        "duplicate_groups": 3942,
+        "train_rows": 4110,
+        "development_rows": 992,
+        "protected_overlap_rows_excluded": {
+          "plantdoc": 87
+        },
+        "archived_images_sha256_verified": 4448
+      },
+      "inventory_scope": "Uploaded payload files. Kaggle expands image ZIPs into source-images directories; per-image file hashes remain in manifest.csv.",
+      "upload_payload_bytes": 3096259383,
+      "visibility": "public",
+      "verification": {
+        "public_without_credentials": true,
+        "version": 2,
+        "metadata_files_verified": [
+          "checksums.json",
+          "manifest.csv"
+        ],
+        "representative_image_files_verified": 21,
+        "representative_image_bytes_verified": 11739376,
+        "pixels_scored": 0,
+        "all_local_archive_images_sha256_verified": 4448,
+        "full_archive_download_and_restore_verified": false,
+        "whole_archive_limit": "Kaggle HTTP404: No gcs url found; version-specific files are accessible",
+        "last_whole_archive_check": {
+          "checked_at_utc": "2026-10-28T00:34:24.484744+00:00",
+          "http": 404,
+          "content_type": "application/json",
+          "detail": "{\"code\":404,\"message\":\"No gcs url found\"}"
+        }
+      }
+    },
+    {
+      "kind": "models",
+      "dataset": "ekanshkhullar/cropcare-preserved-research-models",
+      "version": 2,
+      "url": "https://www.kaggle.com/datasets/ekanshkhullar/cropcare-preserved-research-models/versions/2",
+      "license": "apache-2.0",
+      "requested_visibility": "public",
+      "status": "verified",
+      "files": {
+        "LICENSE.txt": {
+          "sha256": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+          "bytes": 11359
+        },
+        "NOTICE.txt": {
+          "sha256": "495931c33219aa63ff8a685cbe8b4b4506a55eabc04fc96f8590739c20e0f558",
+          "bytes": 246
+        },
+        "README.md": {
+          "sha256": "8ac8b584775959ee89c481e7fd12b64e328de1da7ab06410dad25ef7ca94d709",
+          "bytes": 1889
+        },
+        "models.json": {
+          "sha256": "c427859f9eacba570655ce485e4100f8c80b15487afe604cd7cc94d0b967df2b",
+          "bytes": 869
+        },
+        "potato-correction.npz": {
+          "sha256": "8007832c5fbb1427021b89e71c02c70dfd8501821e6df5075592bb29e1bf88c0",
+          "bytes": 23686
+        },
+        "supplied-crop-head.npz": {
+          "sha256": "73f686b51ab90f16f033852ef40bbec3aaa8eebb999c552c99b2f76fa48641cc",
+          "bytes": 82566
+        },
+        "teacher.pt": {
+          "sha256": "08ac410f8e2deb885f6e1f71baf9727ad45b7c36e4e532f415d6f81cd5053f31",
+          "bytes": 88374343
+        },
+        "checksums.json": {
+          "sha256": "a44ff2f45f340728962cd44375d8830780cbd00cc2677165aa325f16ae54456f",
+          "bytes": 893
+        }
+      },
+      "inventory_scope": "Uploaded payload files. Kaggle expands image ZIPs into source-images directories; per-image file hashes remain in manifest.csv.",
+      "upload_payload_bytes": 88495851,
+      "visibility": "public",
+      "verification": {
+        "owner_api_status": "ready",
+        "anonymous_public_access": true,
+        "version_specific_checksum_download": true,
+        "downloaded_payload_files_verified": 7,
+        "original_model_bytes_preserved": true,
+        "downloaded_inference_parity": true
+      }
+    }
+  ],
+  "git_uploaded": true,
+  "protected_data_published": false,
+  "quarantined_data_published": false,
+  "model_promoted": false,
+  "exact_teacher_training_reproduction": false,
+  "followup": {
+    "automation_id": "verify-public-cropcare-downloads",
+    "purpose": "One check of full ZIP downloads and remaining restore verification",
+    "scheduled": false,
+    "completed": true,
+    "completed_at_utc": "2026-10-28T00:34:24.484744+00:00",
+    "automation_deleted": true,
+    "outcome": "Both version-2 whole archives remain unavailable (HTTP 404: No gcs url found); existing file-level verification is unchanged. No further check scheduled."
+  },
+  "git_repository": "https://github.com/Ekansh-K/vraksha.ai"
+}
