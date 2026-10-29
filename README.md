@@ -210,6 +210,16 @@ This guide does not start a training job or reserve a GPU.
 
 ## Start a new experiment
 
+Read the [future approach and methodology](future-approach-and-methodology.md)
+before planning new experiments. It explains the revised research objective,
+evidence limits, and priorities across tomato, potato, maize, and bell pepper.
+Treat the proposed approach as a research direction to test. Review the saved
+results and independently research relevant primary papers before deciding which
+method best addresses the remaining problem. Explain why a proposed change is
+appropriate, cite its supporting evidence, and define a matched comparison that
+could demonstrate its benefit or failure. Published benchmark accuracy alone does
+not establish suitability for our data or intended field use.
+
 Use the generated manifests as inputs for a new study. Retain their `train` and
 `val` roles, labels, source attribution and duplicate groups. Choose a new output
 directory under `cropcare/artifacts` locally or `/kaggle/working` in a notebook.
