@@ -18,9 +18,14 @@ from .training import partition, summarize
 
 def source_fold(rows, labels, source, max_per_class=500):
     """Exclude entire cross-source duplicate groups when withholding a collection."""
-    excluded = {r["group"] for r in rows if r["source"] == source}
+    held = [r for r in rows if r["source"] == source]
+    keys = ("group", "sha256", "file_sha256", "capture_guard")
+    excluded = {key: {r[key] for r in held if r.get(key)} for key in keys}
     view = [
-        dict(r, split="excluded") if r["group"] in excluded else dict(r) for r in rows
+        dict(r, split="excluded")
+        if any(r.get(key) in excluded[key] for key in keys)
+        else r
+        for r in rows
     ]
     train = training_groups(view, labels, max_per_class)
     validation = partition(rows, "val", {source})
@@ -35,13 +40,15 @@ def source_fold(rows, labels, source, max_per_class=500):
     return train, validation
 
 
-def source_generalization(manifest, features, output, sources=None, max_per_class=500):
+def source_generalization(
+    manifest, features, output, sources=None, max_per_class=500, *, development_only=False
+):
     """Compare source-withheld heads with a matched source-inclusive control.
 
     The head regularization is fixed in advance, not tuned on the withheld source.
     Features must come from the original frozen encoder, not the adapted teacher.
     """
-    check_manifest(manifest)
+    check_manifest(manifest, development_only=development_only)
     features, output = Path(features), Path(output)
     metadata = json.loads(features.with_suffix(".json").read_text())
     digest = manifest_digest(manifest)
@@ -90,6 +97,7 @@ def source_generalization(manifest, features, output, sources=None, max_per_clas
 
     control = fit(control_train)
     report = {
+        "labels": labels,
         "manifest": digest,
         "features_sha256": file_sha256(features),
         "preprocess": metadata["preprocess"],

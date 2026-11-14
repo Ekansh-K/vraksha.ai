@@ -36,10 +36,15 @@ def test_withheld_collection_excludes_cross_source_duplicate_groups_and_tests():
         }
         for label in ("a", "b", "c")
     ] + [
-        {"source": "field", "label": "a", "split": "train", "group": "shared"},
+        {"source": "field", "label": "a", "split": "train", "group": "shared",
+         "capture_guard": "shared-guard", "file_sha256": "shared-file"},
         {"source": "other", "label": "a", "split": "train", "group": "shared"},
         {"source": "field", "label": "b", "split": "val", "group": "validation"},
         {"source": "field", "label": "c", "split": "test", "group": "official-test"},
+        {"source": "other", "label": "a", "split": "train", "group": "related-guard",
+         "capture_guard": "shared-guard"},
+        {"source": "other", "label": "a", "split": "train", "group": "related-file",
+         "file_sha256": "shared-file"},
     ]
     original = deepcopy(rows)
     train, val = generalization.source_fold(rows, ["a", "b", "c"], "field")

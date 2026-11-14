@@ -193,16 +193,22 @@ def prepare(village, output, plantdoc=None, seed=42):
     return report
 
 
-def check_manifest(path):
+def check_manifest(path, *, development_only=False):
     rows = read_manifest(path)
-    for key in ("group", "sha256"):
+    if development_only and any(r["split"] not in {"train", "val"} for r in rows):
+        raise ValueError("Development manifest must contain only train and val rows")
+    required_keys = ("group", "sha256")
+    keys = required_keys + (("file_sha256", "capture_guard") if development_only else ())
+    for key in keys:
         splits = defaultdict(set)
         for row in rows:
-            splits[row[key]].add(row["split"])
+            if key in required_keys or row.get(key):
+                splits[row[key]].add(row["split"])
         if any(len(s) > 1 for s in splits.values()):
             raise ValueError(f"{key} crosses data partitions")
+    required_splits = ("train", "val") if development_only else ("train", "val", "test")
     for label in CATALOG:
-        for split in ("train", "val", "test"):
+        for split in required_splits:
             if not any(
                 r["label"] == label
                 and r["source"] == "plantvillage"

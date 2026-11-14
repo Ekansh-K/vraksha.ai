@@ -48,8 +48,14 @@ class Images(Dataset):
             return self.transform(image)
 
 
-def extract(manifest, directory, kind="mobilenet", batch_size=64, preprocess=None):
-    check_manifest(manifest)
+def extract(
+    manifest, directory, kind="mobilenet", batch_size=64, preprocess=None, *,
+    development_only=False,
+):
+    if development_only:
+        check_manifest(manifest, development_only=True)
+    else:
+        check_manifest(manifest)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     digest = manifest_digest(manifest)
