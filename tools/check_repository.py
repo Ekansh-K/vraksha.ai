@@ -90,6 +90,8 @@ def main():
         if relative.parts[0] in PRIVATE_ROOTS or relative.parts[:2] in {
             ("cropcare", "data"),
             ("cropcare", "artifacts"),
+            ("vriksha", "data"),
+            ("vriksha", "artifacts"),
         }:
             reasons.append("local data/history/editor path")
         if any(

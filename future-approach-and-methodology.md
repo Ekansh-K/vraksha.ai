@@ -18,9 +18,9 @@ Training changes and teacher retention received too much attention relative to
 that question. Small, repeatedly inspected development cohorts cannot settle it.
 
 Use the [project setup guide](README.md) for installation and data restoration.
-The [research history](cropcare/docs/research-history.md) records completed studies.
-The [aggregate evidence](cropcare/reports/evidence-summary.json) and
-[condition report](cropcare/reports/condition-summary.csv) preserve the results
+The [research history](vriksha/docs/research-history.md) records completed studies.
+The [aggregate evidence](vriksha/reports/evidence-summary.json) and
+[condition report](vriksha/reports/condition-summary.csv) preserve the results
 behind this assessment.
 
 ## Define a claim the inputs can support
@@ -261,7 +261,7 @@ new collection's distribution.
    Mark measured, weakly supported, and unmeasured conditions. Specify permitted
    inputs, reference-label standards, evaluation units, and success criteria.
 2. Make collection transfer a primary development experiment. Reuse
-   `cropcare/src/cropcare/generalization.py` and compatible caches. Exclude a
+   `vriksha/src/vriksha/generalization.py` and compatible caches. Exclude a
    withheld collection from every relevant fitting stage, including encoder
    adaptation. Use collection-held-out development folds where farm identities
    are unavailable, and state that limitation.

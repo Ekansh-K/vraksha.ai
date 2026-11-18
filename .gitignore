@@ -2,14 +2,16 @@
 /scratch/
 /cropcare/data/
 /cropcare/artifacts/
-
+/vriksha/data/
+/vriksha/artifacts/
+/vriksha/docs/
 # Compatibility links for preserved local paths. Never publish nested repositories.
 /PlantVillage-Dataset
 /gpu-svm
 /thundersvm
 /tomato_svm_project/
 
-# Unrelated user presentation; preserve locally outside the CropCare snapshot.
+# Unrelated user presentation; preserve locally outside the vriksha.ai snapshot.
 /Custom_ray_tracing_HPC_v2.pptx
 
 # Machine-specific environments, editor settings and generated files.

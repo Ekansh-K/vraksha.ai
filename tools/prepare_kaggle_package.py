@@ -58,9 +58,9 @@ SOURCES = {
     },
 }
 PACKAGES = {
-    "plantvillage": ("cropcare-plantvillage-19-development", "CropCare PlantVillage 19-condition Development", "CC-BY-SA-3.0", {"plantvillage"}),
-    "field": ("cropcare-field-training-development", "CropCare Field Training and Development", "CC-BY-4.0", set(SOURCES) - {"plantvillage"}),
-    "models": ("cropcare-preserved-research-models", "CropCare Preserved Research Models", "apache-2.0", set()),
+    "plantvillage": ("cropcare-plantvillage-19-development", "vriksha.ai PlantVillage 19-condition Development", "CC-BY-SA-3.0", {"plantvillage"}),
+    "field": ("cropcare-field-training-development", "vriksha.ai Field Training and Development", "CC-BY-4.0", set(SOURCES) - {"plantvillage"}),
+    "models": ("cropcare-preserved-research-models", "vriksha.ai Preserved Research Models", "apache-2.0", set()),
 }
 PROTECTED = [
     ARTIFACTS / "plantwild-evaluation.csv",
@@ -190,13 +190,13 @@ def export_data(directory, selected_sources):
         "original_frozen_manifests_changed": False,
     }
     write_json(directory / "summary.json", summary)
-    text = "# CropCare research data\n\n"
+    text = "# vriksha.ai research data\n\n"
     text += f"This package contains {len(records)} training/development rows across {len(summary['conditions'])} conditions. "
     text += "It is a licensed-source subset of existing research inputs, with its own manifest identity. It does not exactly reproduce the teacher's training data.\n\n"
     text += "Extract each `*-images.zip` into this directory. Run `python restore_public_data.py . --output manifest-local.csv` to verify every file and create an absolute-path manifest for this machine. The script also supports archives already expanded by Kaggle. Original frozen manifests are not replaced.\n\n"
     text += "`sha256` is the original decoded-image fingerprint. `file_sha256` verifies the original file bytes. `group`, `leaf`, `official_split` and `split` retain the existing identities and roles. `val` means repeatedly inspected development data, not calibration or final evaluation. Derivatives and duplicate groups are not independent captures. A source/day capture guard is not a verified farm. No independent northern India field reliability is established.\n\n"
     text += "The current classifier has zero accepted-diagnosis coverage and no promoted deployment model. Data publication does not change this. Missing healthy bell-pepper field provenance and tomato target-spot verification remain unresolved.\n\n"
-    text += "## Attribution and terms\n\nImages remain under their source licenses. Source titles, contributors, version links and limitations are recorded below and in `sources.json`. Photo bytes were not modified. Filenames and the manifest layout were changed for portability. No source author endorses CropCare. The material is supplied without warranties under the applicable Creative Commons license.\n\n"
+    text += "## Attribution and terms\n\nImages remain under their source licenses. Source titles, contributors, version links and limitations are recorded below and in `sources.json`. Photo bytes were not modified. Filenames and the manifest layout were changed for portability. No source author endorses vriksha.ai. The material is supplied without warranties under the applicable Creative Commons license.\n\n"
     for source in sorted(selected_sources):
         info = SOURCES[source]
         text += f"- {source}: {info['creators']}. [{info['url']}]({info['url']}). {info['license']}. {info['note']}\n"
@@ -209,7 +209,7 @@ def export_models(directory):
     import numpy as np
     import torch
 
-    registry = json.loads((ROOT / "cropcare/models.json").read_text())
+    registry = json.loads((ROOT / "vriksha/models.json").read_text())
     names = {"teacher": "teacher.pt", "potato-correction": "potato-correction.npz", "supplied-crop-head": "supplied-crop-head.npz"}
     entries = []
     for model in registry["models"]:
@@ -233,16 +233,16 @@ def export_models(directory):
         entries.append({"name": model["name"], "file": destination.name, "sha256": sha(destination), "role": model["role"], "promoted": False})
     write_json(directory / "models.json", {"models": entries, "accepted_coverage": 0, "candidate_promoted": False})
     (directory / "README.md").write_text(
-        "# CropCare preserved research models\n\n"
+        "# vriksha.ai preserved research models\n\n"
         "Byte-identical copies of the automatic 19-condition teacher, conditional potato correction and supplied-crop research head. Original SHA-256 identities are in `models.json`. No model is promoted. The teacher threshold remains 1.01 and accepted-diagnosis coverage remains zero. These are research rankings, not reliable disease diagnoses.\n\n"
         "The potato correction improved inspected potato development accuracy but regressed on late blight. Supplied-crop development results used known-crop diagnostic inputs, not recorded farmer choices. Neither establishes independent field performance across all four crops.\n\n"
-        "Install the CropCare source package with its foundation dependencies. Automatic rankings use `cropcare predict --bundle teacher.pt --image /path/to/photo.jpg`. The supplied-crop diagnostic uses `python -m cropcare.supplied_crop_inference --teacher teacher.pt --head supplied-crop-head.npz --image /path/to/photo.jpg --crop potato`. The residual NPZ is consumed by the existing conditional comparison code; it is not a standalone deployment model.\n\n"
+        "Install the vriksha.ai source package with its foundation dependencies. Automatic rankings use `vriksha predict --bundle teacher.pt --image /path/to/photo.jpg`. The supplied-crop diagnostic uses `python -m vriksha.supplied_crop_inference --teacher teacher.pt --head supplied-crop-head.npz --image /path/to/photo.jpg --crop potato`. The residual NPZ is consumed by the existing conditional comparison code; it is not a standalone deployment model.\n\n"
         "The machine-bound calibration specification is omitted. Rejected checkpoints, optimizer states, feature caches, private records and protected photographs are omitted. This is a model handoff, not exact training reproduction; some original training sources cannot currently be rehosted.\n\n"
         "## License and attribution\n\n"
         "DINOv2-small by Meta AI, Oquab et al., Apache License 2.0. Source: https://github.com/facebookresearch/dinov2. Hugging Face checkpoint: https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056.\n\n"
-        "CropCare research modifications include supervised adaptation, the 19-condition classifier and potato correction heads. This public release is distributed under Apache License 2.0. No upstream endorsement is implied. See LICENSE.txt and NOTICE.txt.\n"
+        "vriksha.ai research modifications include supervised adaptation, the 19-condition classifier and potato correction heads. This public release is distributed under Apache License 2.0. No upstream endorsement is implied. See LICENSE.txt and NOTICE.txt.\n"
     )
-    (directory / "NOTICE.txt").write_text("DINOv2\nCopyright (c) Meta Platforms, Inc. and affiliates.\nhttps://github.com/facebookresearch/dinov2\n\nCropCare modifications: supervised research adaptation, 19-condition classifier and potato correction heads. No operational diagnosis approval.\n")
+    (directory / "NOTICE.txt").write_text("DINOv2\nCopyright (c) Meta Platforms, Inc. and affiliates.\nhttps://github.com/facebookresearch/dinov2\n\nvriksha.ai modifications: supervised research adaptation, 19-condition classifier and potato correction heads. No operational diagnosis approval.\n")
 
 
 def main():
