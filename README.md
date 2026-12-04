@@ -1,16 +1,16 @@
 # vriksha.ai
 
-vriksha.ai classifies 19 leaf conditions across tomato, potato, maize and bell
-pepper. The Python package and command-line tool form the current research
-prototype. The farmer-facing mobile app is the intended end product. No model
-has been approved for operational diagnosis.
+vriksha.ai supports leaf-condition classification for seven crops: tomato, potato,
+maize, rice, bell pepper, chilli and cassava. The mobile app supports photo capture,
+leaf framing, classification results, care guidance and multilingual voice help.
+The Python package provides model fitting, inference and evaluation tools.
 
 See the [project checklist](PROJECT_STATUS.md) for completed work, open tasks,
 and what each release still needs.
 
-The private [Android pilot](android/README.md) supports offline photo capture and
-sends photo checks to the DINOv3-Small service. The guide covers the AWS pilot
-and local testing over USB.
+The [Android app](android/README.md) saves photo drafts locally and sends images
+to the hosted crop-specific DINOv2 classifiers. DINOv3-Small belongs to an earlier
+model comparison and benchmark, rather than the current crop-classification path.
 See the [field-photo pilot](vriksha/field-photo-pilot.md) for the crop and clarity
 comparisons.
 
@@ -56,7 +56,7 @@ Use version 2 of the packages below. They preserve source licenses separately.
 | [Field training/development](https://www.kaggle.com/datasets/ekanshkhullar/cropcare-field-training-development/versions/2) | 4,448 unique images from qualified PlantDoc, Bangladesh maize/tomato, Indonesian potato and Irish potato subsets |
 | [Preserved research models](https://www.kaggle.com/datasets/ekanshkhullar/cropcare-preserved-research-models/versions/2) | Teacher, potato correction and supplied-crop head |
 
-The two image packages cover all 19 conditions together. They contain 25,531 unique
+The two image packages cover the original four-crop, 19-condition scope. They contain 25,531 unique
 image files. Manifest row counts are higher because some rows share image bytes.
 
 These are qualified sharing subsets, not every dataset or artifact used in past

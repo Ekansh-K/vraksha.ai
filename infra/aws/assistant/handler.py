@@ -19,7 +19,7 @@ LANGUAGES = {
     "en-IN": "English", "hi-IN": "Hindi", "te-IN": "Telugu",
     "ta-IN": "Tamil", "ml-IN": "Malayalam",
 }
-LIMITS = {"transcribe": 12, "chat": 24, "speak": 10}
+LIMITS = {"transcribe": 120, "chat": 240, "speak": 100}
 ACTIONS = ["crop_check", "resume_check", "change_language", "none"]
 CROPS = {"tomato", "potato", "maize", "pepper", "rice", "chilli", "cassava"}
 RESULTS = {"suggested", "healthy", "uncertain", "retake", "crop_mismatch", "photo_passed"}

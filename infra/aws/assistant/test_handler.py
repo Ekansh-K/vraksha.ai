@@ -250,7 +250,7 @@ class AssistantTests(unittest.TestCase):
         self.provider.assert_not_called()
 
     def test_concurrent_reservations_stop_exactly_at_limit(self):
-        self.table.counts[("tester-1", "speak")] = 9
+        self.table.counts[("tester-1", "speak")] = handler.LIMITS["speak"] - 1
         self.provider.return_value = {"audios": [base64.b64encode(wav()).decode()]}
         event = request("speak", {"language": "en-IN", "text": "Hi"})
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -258,6 +258,13 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual([item["statusCode"] for item in responses].count(200), 1)
         self.assertEqual([item["statusCode"] for item in responses].count(429), 7)
         self.provider.assert_called_once()
+
+    def test_previous_limits_leave_room_without_resetting_usage(self):
+        for route, previous_limit in {"transcribe": 12, "chat": 24, "speak": 10}.items():
+            with self.subTest(route=route):
+                self.table.counts[("tester-1", route)] = previous_limit
+                self.assertEqual(handler.reserve_usage("tester-1", route), previous_limit + 1)
+                self.assertEqual(self.table.counts[("tester-1", route)], previous_limit + 1)
 
 
 if __name__ == "__main__":

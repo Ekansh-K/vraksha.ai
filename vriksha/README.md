@@ -1,6 +1,7 @@
 # Train and evaluate vriksha.ai
 
-vriksha.ai classifies 19 leaf conditions across tomato, potato, maize and bell pepper.
+vriksha.ai supports leaf-condition classification for seven crops: tomato, potato,
+maize, rice, bell pepper, chilli and cassava.
 The package contains training, inference, source auditing, calibration and evaluation
 code. Model readiness remains unproven across the full scope.
 

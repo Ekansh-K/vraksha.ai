@@ -1,6 +1,6 @@
 # Vriksha assistant pilot
 
-The assistant uses its own HTTPS endpoint and CloudFormation stack. Photo checks use their existing endpoint. Tester allowances cover 12 transcriptions, 24 replies, and 10 speech requests per code slot. Reissuing a code for the same tester keeps that slot's usage.
+The assistant uses its own HTTPS endpoint and CloudFormation stack. Photo checks use their existing endpoint. Tester allowances cover 120 transcription, 240 reply, and 100 speech reservations per tester slot. These cumulative limits do not reset daily. Reissuing a code for the same tester keeps that slot's usage. The presentation allowance increases the previous limits without deleting counters. Provider credits and code expiry remain separate checks.
 
 ## Prepare the pilot
 

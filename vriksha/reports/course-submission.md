@@ -1,6 +1,10 @@
 # Vriksha.ai course submission
 
-Vriksha studies 19 visible leaf-condition outcomes across four crops. The Android pilot captures a leaf, saves a draft and an optional close-up, and checks photo quality on AWS. Disease rankings are available in the local presenter CLI. The Galaxy A73 previously passed the mobile-data upload and retry test.
+The current application supports seven crops: tomato, potato, maize, rice, bell pepper, chilli and cassava. This document preserves an earlier course snapshot; its four-crop scope and measurements describe that earlier implementation.
+
+## Historical course snapshot
+
+The earlier system studied 19 visible leaf-condition outcomes across four crops. Its Android pilot captured a leaf, saved a draft and an optional close-up, and checked photo quality on AWS. Disease rankings were available in the local presenter CLI. The Galaxy A73 passed the mobile-data upload and retry test for that version.
 
 ## Results
 
