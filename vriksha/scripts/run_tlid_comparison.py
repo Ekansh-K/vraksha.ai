@@ -44,6 +44,7 @@ def main():
     parser.add_argument("--cds", type=Path, required=True)
     parser.add_argument("--additional-reference", type=Path, action="append", default=[])
     parser.add_argument("--decisions", type=Path)
+    parser.add_argument("--preflight-only", action="store_true", help="Check reviewed files without fitting.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     base = args.baseline / "development.csv"
@@ -72,6 +73,7 @@ def main():
             decisions[sha] = row
 
     references = [args.plantwild, args.cds, *args.additional_reference]
+    expected_sources = {args.plantwild: "plantwild_v2", args.cds: "field_cds_us"}
     if len({path.resolve() for path in references}) != len(references):
         raise ValueError("Supply distinct protected references")
     missing = [str(path) for path in references if not path.is_file()]
@@ -81,6 +83,17 @@ def main():
             rows = read_manifest(path)
             if not rows:
                 raise ValueError(f"Empty reference manifest: {path}")
+            source = expected_sources.get(path)
+            if source is not None and {row["source"] for row in rows} != {source}:
+                raise ValueError(f"Expected only {source} fingerprints in {path}")
+            if path == args.cds and {row["official_split"] for row in rows} != {"test"}:
+                raise ValueError("The CD&S reference must contain only publisher test rows")
+            sidecar = path.with_suffix(".provenance.json")
+            if sidecar.is_file():
+                provenance = json.loads(sidecar.read_text(encoding="utf-8"))
+                pinned = provenance.get("manifest_sha256") or provenance.get("external_manifest")
+                if pinned and pinned != manifest_digest(path):
+                    raise ValueError(f"Reference fingerprint digest differs from provenance: {path}")
             protected.extend(rows)
     selected, counts, exclusions = screen(development, candidates, protected, decisions)
     if missing:
@@ -88,6 +101,9 @@ def main():
     elif not selected:
         status = "no_eligible_reviewed_images"
     else:
+        for row in selected:
+            if file_sha256(row["path"]) != row["file_sha256"]:
+                raise ValueError(f"Candidate file changed: {row['candidate_id']}")
         status = "ready"
     args.output.mkdir(parents=True)
     audit = {
@@ -99,18 +115,19 @@ def main():
             if path is not None and path.is_file()
         },
         "screened_bacterial_spot_records": counts,
+        "selected_duplicate_groups": len({row["group"] for row in selected}) if status == "ready" else 0,
         "overlap_screen_exclusions_both_tlid_labels": exclusions,
     }
     (args.output / "preflight.json").write_text(json.dumps(audit, indent=2))
     print(json.dumps(audit, indent=2), flush=True)
     if status != "ready":
         return 2
+    if args.preflight_only:
+        return 0
 
     fields = list(development[0])
     additions = []
     for row in selected:
-        if file_sha256(row["path"]) != row["file_sha256"]:
-            raise ValueError(f"Candidate file changed: {row['candidate_id']}")
         addition = {key: row.get(key, "") for key in fields}
         addition.update(crop="tomato", split="train", capture_guard=SOURCE)
         additions.append(addition)

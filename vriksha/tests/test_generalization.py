@@ -53,6 +53,19 @@ def test_withheld_collection_excludes_cross_source_duplicate_groups_and_tests():
     assert rows == original
 
 
+def test_uncapped_fold_retains_duplicate_rows_outside_withheld_collection():
+    rows = [
+        {"source": "plantvillage", "label": "a", "split": "train", "group": "lab"},
+        {"source": "plantvillage", "label": "a", "split": "train", "group": "lab"},
+        {"source": "field", "label": "a", "split": "train", "group": "field-fit"},
+        {"source": "other", "label": "a", "split": "train", "group": "field-fit"},
+        {"source": "field", "label": "a", "split": "val", "group": "field-val"},
+    ]
+    train, val = generalization.source_fold(rows, ["a"], "field", all_rows=True)
+    assert train.tolist() == [0, 1]
+    assert val.tolist() == [4]
+
+
 def test_validation_data_priorities_distinguish_gaps_from_measured_errors(tmp_path):
     labels = sorted(CATALOG)[:3]
     rows = [

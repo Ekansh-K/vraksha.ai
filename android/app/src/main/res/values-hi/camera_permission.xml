@@ -1,0 +1,5 @@
+<resources>
+<string name="camera_permission_title">कैमरे की अनुमति दें</string>
+<string name="camera_permission_blocked">फोटो लेने के लिए vriksha.ai को कैमरे की अनुमति दें।</string>
+<string name="camera_permission_open">अनुमतियाँ खोलें</string>
+</resources>

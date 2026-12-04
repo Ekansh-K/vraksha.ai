@@ -16,7 +16,7 @@ from .representation import source_class_weights, training_groups
 from .training import partition, summarize
 
 
-def source_fold(rows, labels, source, max_per_class=500):
+def source_fold(rows, labels, source, max_per_class=500, *, all_rows=False):
     """Exclude entire cross-source duplicate groups when withholding a collection."""
     held = [r for r in rows if r["source"] == source]
     keys = ("group", "sha256", "file_sha256", "capture_guard")
@@ -27,7 +27,10 @@ def source_fold(rows, labels, source, max_per_class=500):
         else r
         for r in rows
     ]
-    train = training_groups(view, labels, max_per_class)
+    train = (
+        np.asarray([i for i, row in enumerate(view) if row["split"] == "train"], dtype=int)
+        if all_rows else training_groups(view, labels, max_per_class)
+    )
     validation = partition(rows, "val", {source})
     protected = {r["group"] for r in rows if r["split"] in {"test", "quarantine"}}
     validation = np.asarray(

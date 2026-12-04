@@ -1,0 +1,190 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private Vriksha assistant with separate Sarvam access and tester allowances.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  CodeBucket:
+    Type: String
+  CodeKey:
+    Type: String
+  SarvamSecretArn:
+    Type: String
+    Default: ''
+    AllowedPattern: '(?:arn:[a-z-]+:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+)?'
+    Description: Sarvam key secret ARN. Optional while the assistant is paused.
+  TesterCodes:
+    Type: String
+    NoEcho: true
+    Default: '{}'
+    MaxLength: 2048
+    Description: JSON mapping up to five SHA-256 code hashes to tester IDs and Unix expiry times.
+  AssistantEnabled:
+    Type: String
+    AllowedValues: ['false', 'true']
+    Default: 'false'
+    Description: Enable after verifying the Sarvam workspace data policy.
+  SecretRevision:
+    Type: String
+    Default: '1'
+    Description: Increment when rotating the Sarvam key to refresh the dynamic reference.
+
+Rules:
+  RequireSarvamKeyWhenEnabled:
+    RuleCondition: !Equals [!Ref AssistantEnabled, 'true']
+    Assertions:
+      - Assert: !Not [!Equals [!Ref SarvamSecretArn, '']]
+        AssertDescription: Set SarvamSecretArn before enabling the assistant.
+
+Conditions:
+  HasSarvamSecret: !Not [!Equals [!Ref SarvamSecretArn, '']]
+
+Resources:
+  Usage:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: RetainExceptOnCreate
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Keeps paid API usage capped across simultaneous requests and code rotations.
+        must: [Keep only tester IDs and counters. Preserve counters during a stack update.]
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: tester
+          AttributeType: S
+      KeySchema:
+        - AttributeName: tester
+          KeyType: HASH
+
+  FunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Keeps assistant status, timing, and usage diagnostics.
+        must: [Exclude access codes, authorization headers, audio, and message text.]
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}
+      RetentionInDays: 7
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Grants the assistant access to its own counters and log streams.
+        must: [Keep the photo service and its execution role independent.]
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: AssistantRuntime
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: dynamodb:UpdateItem
+                Resource: !GetAtt Usage.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt FunctionLogs.Arn
+
+  Function:
+    Type: AWS::Lambda::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Validates tester requests and calls the Sarvam model APIs.
+        must: [Keep the provider key server-side. Reserve usage before provider calls.]
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Runtime: python3.12
+      Handler: handler.lambda_handler
+      Role: !GetAtt FunctionRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucket
+        S3Key: !Ref CodeKey
+      MemorySize: 256
+      Timeout: 27
+      Environment:
+        Variables:
+          ASSISTANT_ENABLED: !Ref AssistantEnabled
+          TESTER_CODES: !Ref TesterCodes
+          USAGE_TABLE: !Ref Usage
+          SARVAM_API_KEY: !If
+            - HasSarvamSecret
+            - !Sub '{{resolve:secretsmanager:${SarvamSecretArn}:SecretString:api_key}}'
+            - !Ref AWS::NoValue
+          SARVAM_SECRET_REVISION: !Ref SecretRevision
+      Tags:
+        - Key: Project
+          Value: vriksha
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Provides a separate HTTPS address for the private assistant.
+        must: [Require a valid tester code in the Lambda handler before calling Sarvam.]
+    Properties:
+      Name: !Ref AWS::StackName
+      ProtocolType: HTTP
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Function.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 28000
+
+  InvokeFromApi:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref Function
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/$default/POST/v1/assistant/*
+
+  Chat:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /v1/assistant/chat
+      Target: !Sub integrations/${Integration}
+
+  Transcribe:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /v1/assistant/transcribe
+      Target: !Sub integrations/${Integration}
+
+  Speak:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /v1/assistant/speak
+      Target: !Sub integrations/${Integration}
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+
+Outputs:
+  AssistantEndpoint:
+    Value: !GetAtt Api.ApiEndpoint
+  AssistantRuntimeRoleArn:
+    Value: !GetAtt FunctionRole.Arn

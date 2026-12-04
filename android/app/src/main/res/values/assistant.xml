@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">Assistant</string>
+    <string name="assistant_starter">How do I upload a photo?</string>
+    <string name="assistant_photo_help">Tap %1$s and choose your crop. Tap %2$s or %3$s. Review the photo, then tap %4$s.</string>
+    <string name="assistant_open_check">Open crop check</string>
+    <string name="assistant_followup">Ask a follow-up</string>
+    <string name="assistant_question">Your question</string>
+    <string name="assistant_send">Send</string>
+    <string name="assistant_record">Record question</string>
+    <string name="assistant_stop_recording">Stop and send</string>
+    <string name="assistant_recording_time">Recording · %1$d/%2$d s</string>
+    <string name="assistant_recording_notice">Your recording is sent to Sarvam to turn it into text.</string>
+    <string name="assistant_continue">Continue</string>
+    <string name="assistant_cancel">Cancel</string>
+    <string name="assistant_mic_denied">Microphone access is off. Allow it in Android settings and try again.</string>
+    <string name="assistant_mic_unavailable">The microphone is unavailable. Please try again.</string>
+    <string name="assistant_no_speech">No speech heard. Tap the microphone and try again.</string>
+    <string name="assistant_shorter_recording">Please ask a shorter question.</string>
+    <string name="assistant_no_draft">There’s no saved check. You can start a new one.</string>
+    <string name="assistant_listen">Listen</string>
+    <string name="assistant_stop_audio">Stop audio</string>
+    <string name="assistant_audio_error">Couldn’t play the audio. Tap Listen to try again.</string>
+    <string name="assistant_working">Getting a reply…</string>
+    <string name="assistant_transcribing">Turning speech into text…</string>
+    <string name="assistant_edit_transcript">Edit transcript</string>
+    <string name="assistant_code_title">Assistant tester code</string>
+    <string name="assistant_code_label">Tester code</string>
+    <string name="assistant_invalid_code">That tester code didn’t work. Enter a valid code.</string>
+    <string name="assistant_expired_code">This tester code has expired. Enter a new code.</string>
+    <string name="assistant_limit">You’ve reached your tester limit for this action.</string>
+    <string name="assistant_credits">The assistant has used its credits. Try again later.</string>
+    <string name="assistant_unavailable">The assistant couldn’t connect. Try again shortly.</string>
+    <string name="assistant_paused">The online assistant is paused for this pilot.</string>
+    <string-array name="assistant_crop_commands">
+        <item>open crop check</item>
+        <item>start crop check</item>
+        <item>check crop health</item>
+    </string-array>
+    <string-array name="assistant_resume_commands">
+        <item>resume my last check</item>
+        <item>resume saved check</item>
+    </string-array>
+    <string-array name="assistant_language_commands">
+        <item>change language</item>
+        <item>open language settings</item>
+    </string-array>
+</resources>

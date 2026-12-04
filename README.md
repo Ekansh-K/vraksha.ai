@@ -5,6 +5,15 @@ pepper. The Python package and command-line tool form the current research
 prototype. The farmer-facing mobile app is the intended end product. No model
 has been approved for operational diagnosis.
 
+See the [project checklist](PROJECT_STATUS.md) for completed work, open tasks,
+and what each release still needs.
+
+The private [Android pilot](android/README.md) supports offline photo capture and
+sends photo checks to the DINOv3-Small service. The guide covers the AWS pilot
+and local testing over USB.
+See the [field-photo pilot](vriksha/field-photo-pilot.md) for the crop and clarity
+comparisons.
+
 ## Choose how to work
 
 | What you want to do | What you need |

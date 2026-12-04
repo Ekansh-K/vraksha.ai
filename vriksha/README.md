@@ -29,6 +29,9 @@ or regenerate frozen inputs merely to update a path.
 
 ## Inspect commands and run tests
 
+Install the `foundation` extra in the test environment. The DINOv2 preprocessing
+test checks pixel-level agreement with the Transformers version pinned in that extra.
+
 ```bash
 .venv/bin/vriksha --help
 .venv/bin/python -m pytest -q

@@ -1,6 +1,6 @@
 """Matched frozen-encoder probes on the original training pool and development data."""
 
-import fcntl
+from .run_lock import lock_run
 import hashlib
 import json
 import os
@@ -194,7 +194,7 @@ def frozen_encoder_probe(
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "probe.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_run(lock)
         except BlockingIOError:
             raise ValueError("Preserve the active frozen-encoder probe") from None
         try:

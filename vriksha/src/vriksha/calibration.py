@@ -143,6 +143,7 @@ def choose_group_policy(
     minimum_groups=30,
     maximum_group_error=0.1,
     alpha=0.05,
+    eligible=None,
 ):
     """Bound any-error risk per accepted capture group, separately for each source.
 
@@ -181,9 +182,13 @@ def choose_group_policy(
     source_names = sorted(set(domains))
     tail = alpha / (len(THRESHOLDS) * len(source_names))
     correct = p.argmax(1) == y
+    if eligible is not None and (np.asarray(eligible).dtype != bool or np.shape(eligible) != (len(p),)):
+        raise ValueError("Acceptance eligibility must match score rows")
     candidates = []
     for threshold in THRESHOLDS:
         accepted = p.max(1) >= threshold
+        if eligible is not None:
+            accepted &= eligible
         by_source = {}
         passes = True
         for source in source_names:
@@ -260,7 +265,7 @@ def choose_group_policy(
     }
 
 
-def acceptance_metrics(probabilities, truth, labels, threshold):
+def acceptance_metrics(probabilities, truth, labels, threshold, eligible=None):
     """Expose disease-specific coverage and unknown false acceptance separately."""
     p, y = np.asarray(probabilities, dtype=float), np.asarray(truth)
     if (
@@ -278,6 +283,8 @@ def acceptance_metrics(probabilities, truth, labels, threshold):
             "Use matching valid condition scores and known/unsupported labels"
         )
     accepted = p.max(1) >= threshold
+    if eligible is not None:
+        accepted &= eligible
     correct = p.argmax(1) == y
 
     def summarize(mask):
@@ -316,7 +323,7 @@ def acceptance_metrics(probabilities, truth, labels, threshold):
     }
 
 
-def fit_declared_calibration(rows, reference_rows, logits, labels, held_sources=()):
+def fit_declared_calibration(rows, reference_rows, logits, labels, held_sources=(), eligible=None, usable=None):
     """Require three disjoint metadata roles and NaN final scores before any fit."""
     audit = audit_calibration_roles(rows, reference_rows, held_sources)
     if not audit["eligible_for_calibration_content_check"]:
@@ -338,15 +345,26 @@ def fit_declared_calibration(rows, reference_rows, logits, labels, held_sources=
     truth = np.array(
         [labels.index(row["label"]) if row["label"] in labels else -1 for row in rows]
     )
-    calibration = fit_temperature(values[fit], truth[fit])
+    if eligible is not None or usable is not None:
+        from .tomato_policy import photo_flags
+
+        eligible, usable = photo_flags(eligible, usable, fit | selection)
+    fit_mask = fit if usable is None else fit & usable
+    calibration = fit_temperature(values[fit_mask], truth[fit_mask])
     probabilities = softmax(
         _logits(values[selection]) / calibration["temperature"], axis=1
     )
+    selection_eligibility = None
+    if eligible is not None:
+        from .tomato_policy import allowed_rows
+
+        selection_eligibility = allowed_rows(probabilities, labels, np.asarray(eligible)[selection])
     policy = choose_group_policy(
         probabilities,
         truth[selection],
         [r["source"] for r, use in zip(rows, selection) if use],
         [r["capture_group"] for r, use in zip(rows, selection) if use],
+        eligible=selection_eligibility,
     )
     return {
         "recipe": "separate-temperature-and-capture-policy-v1",
@@ -354,7 +372,7 @@ def fit_declared_calibration(rows, reference_rows, logits, labels, held_sources=
         "temperature_fit": calibration,
         "policy_selection": policy,
         "policy_selection_condition_metrics": acceptance_metrics(
-            probabilities, truth[selection], labels, policy["threshold"]
+            probabilities, truth[selection], labels, policy["threshold"], selection_eligibility
         ),
         "final_rows_unscored": int(final.sum()),
         "candidate_promoted": False,
@@ -410,9 +428,22 @@ def main():
     }
     if args.scores and audit["eligible_for_calibration_content_check"]:
         import torch
+        from .tomato_policy import RECIPE as TOMATO_RECIPE, check_final_sites
 
-        observed_crops(rows, "supplied_crop" if args.model_spec else "automatic")
         model = resolve_model(args.bundle, args.reference_manifests, args.model_spec)
+        observed_crops(rows, model["mode"])
+        if model["mode"] == TOMATO_RECIPE:
+            check_final_sites(rows, references)
+            sidecar_path = args.scores.with_suffix(args.scores.suffix + ".json")
+            sidecar = json.loads(sidecar_path.read_bytes())
+            if (sidecar["stage"] != "calibration"
+                    or sidecar["score_archive_sha256"] != inputs[str(args.scores.resolve())]
+                    or any(sidecar["inputs"].get(str(path.resolve())) != inputs[str(path.resolve())]
+                           for path in [args.cohort, args.bundle, *args.reference_manifests])):
+                raise ValueError("Use the score archive from the exact calibration run")
+            if sidecar_path.resolve() == args.output.resolve():
+                raise ValueError("Do not overwrite calibration scoring evidence")
+            inputs[str(sidecar_path.resolve())] = file_sha256(sidecar_path)
         model_paths = [
             Path(p)
             for p in {**model["artifact_inputs"], **model["implementation_inputs"]}
@@ -428,7 +459,7 @@ def main():
             raise ValueError(
                 "Include the model's exact training manifest among references"
             )
-        if args.model_spec:
+        if model["mode"] == "supplied_crop":
             head_arrays(
                 model,
                 file_sha256(args.bundle),
@@ -445,9 +476,11 @@ def main():
                 raise ValueError(
                     "Scores do not match the frozen model, label order and exact cohort rows"
                 )
-            fitted = fit_declared_calibration(
-                rows, references, scores["logits"], bundle["labels"], args.held_source
-            )
+            eligibility = {}
+            if model["mode"] == TOMATO_RECIPE:
+                eligibility = {"eligible": scores["eligible"], "usable": scores["usable"]}
+            fitted = fit_declared_calibration(rows, references, scores["logits"], bundle["labels"],
+                                              args.held_source, **eligibility)
         report.update(
             calibration_fitted=True,
             research_calibration=fitted,

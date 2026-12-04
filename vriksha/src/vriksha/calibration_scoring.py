@@ -17,6 +17,8 @@ from .calibration_model import (
 from .data import image_hashes, read_manifest
 from .external import file_sha256
 from .models import Predictor, decode_image, descriptor_features, encode_images
+from .run_lock import lock_run
+from .tomato_policy import RECIPE as TOMATO_RECIPE, check_final_sites, check_review_approval
 
 
 def scoring_rows(rows, references, stage, held_sources=(), mode="automatic"):
@@ -80,14 +82,13 @@ def score_cohort(
     held_sources=(),
     calibration_report=None,
     model_spec=None,
+    review_approval=None,
 ):
     """Score only the active role, leaving every other array row NaN.
 
     Review assertions still need external authentication. Eligibility checks are
     not substitutes for independent capture groups or expert disease labels.
     """
-    import fcntl
-
     bundle, cohort, output = map(Path, [bundle, cohort, output])
     reference_manifests = list(map(Path, reference_manifests))
     sidecar = output.with_suffix(output.suffix + ".json")
@@ -108,9 +109,17 @@ def score_cohort(
         paths.append(calibration_report)
     rows = read_manifest(cohort)
     references = [r for p in reference_manifests for r in read_manifest(p)]
-    mode = "supplied_crop" if model_spec is not None else "automatic"
+    mode = "automatic"
+    if model_spec is not None:
+        recipe = json.loads(Path(model_spec).read_bytes()).get("recipe")
+        mode = TOMATO_RECIPE if recipe == TOMATO_RECIPE else "supplied_crop"
     mask, audit = scoring_rows(rows, references, stage, held_sources, mode)
     model = resolve_model(bundle, reference_manifests, model_spec)
+    if mode == TOMATO_RECIPE:
+        check_final_sites(rows, references)
+        if stage == "final" and calibration_report is not None:
+            check_review_approval(review_approval, calibration_report)
+            paths.append(Path(review_approval))
     paths.extend(
         Path(p) for p in {**model["artifact_inputs"], **model["implementation_inputs"]}
     )
@@ -161,7 +170,7 @@ def score_cohort(
     if lock_path.resolve() in protected_paths:
         raise ValueError("Do not overwrite input evidence with a lock")
     with lock_path.open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        lock_run(lock)
         if output.exists() or sidecar.exists():
             raise ValueError(
                 "Score evidence already exists; do not rescore or overwrite"
@@ -177,8 +186,16 @@ def score_cohort(
             if row.get("file_sha256") and row["file_sha256"] != digest:
                 raise ValueError("Active photograph differs from reviewed file bytes")
             photo_hashes[str(path.resolve())] = digest
-        predictor = Predictor(bundle)
-        if predictor.metadata["training_manifest"] not in {
+        if mode == TOMATO_RECIPE:
+            from .dinov3_pilot import DinoV3Pilot
+            from .photo_api import checked_photo
+
+            predictor = DinoV3Pilot(bundle)
+            training_manifest = predictor.training_manifest
+        else:
+            predictor = Predictor(bundle)
+            training_manifest = predictor.metadata["training_manifest"]
+        if training_manifest not in {
             inputs[str(p.resolve())] for p in reference_manifests
         }:
             raise ValueError(
@@ -192,12 +209,22 @@ def score_cohort(
                 predictor.model.head.weight.detach().cpu().numpy(),
                 predictor.model.head.bias.detach().cpu().numpy(),
             )
-            if model_spec
+            if mode == "supplied_crop"
             else None
         )
         values = np.full((len(rows), len(predictor.labels)), np.nan, dtype=np.float64)
+        eligibility = {}
+        usable = np.zeros(len(rows), dtype=bool)
         for i in np.flatnonzero(mask):
-            values[i] = photo_logits(predictor, rows[i]["path"], residual, crops[i])
+            if mode == TOMATO_RECIPE:
+                box = json.loads(rows[i]["tap_box"]) if rows[i].get("tap_box") else None
+                image, issue = checked_photo(Path(rows[i]["path"]).read_bytes(), box, crop=crops[i])
+                usable[i] = issue is None
+                values[i] = predictor.logits(image)
+            else:
+                values[i] = photo_logits(predictor, rows[i]["path"], residual, crops[i])
+        if mode == TOMATO_RECIPE:
+            eligibility = {"eligible": usable & (np.asarray(crops, dtype=object) == "tomato"), "usable": usable}
         if any(file_sha256(p) != d for p, d in {**inputs, **photo_hashes}.items()):
             raise ValueError("Scoring inputs changed during inference")
         with temporary.open("wb") as stream:
@@ -207,6 +234,7 @@ def score_cohort(
                 sample_ids=np.array([r["sample_id"] for r in rows]),
                 labels=np.array(predictor.labels),
                 model_sha256=model["model_sha256"],
+                **eligibility,
             )
         # Check the actual saved arrays, including inactive-role masking.
         with np.load(temporary, allow_pickle=False) as saved:
@@ -227,7 +255,8 @@ def score_cohort(
             "scored_rows": int(mask.sum()),
             "inactive_rows_left_nan": int((~mask).sum()),
             "score_archive_sha256": file_sha256(output),
-            "inference": "Frozen classifier logits with declared crop inputs only. No quality filtering, calibration fit or acceptance decisions.",
+            "inference": ("Frozen whole-photo logits with quality and tomato-hint eligibility flags."
+                          if mode == TOMATO_RECIPE else "Frozen classifier logits with declared crop inputs only."),
             "model_or_threshold_modified": False,
             "candidate_promoted": False,
             "final_images_opened": len(active) if stage == "final" else 0,
@@ -245,6 +274,7 @@ def main():
     parser.add_argument("--held-source", action="append", default=[])
     parser.add_argument("--calibration-report", type=Path)
     parser.add_argument("--model-spec", type=Path)
+    parser.add_argument("--review-approval", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     report = score_cohort(
@@ -256,6 +286,7 @@ def main():
         args.held_source,
         args.calibration_report,
         args.model_spec,
+        args.review_approval,
     )
     print(
         json.dumps(

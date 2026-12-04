@@ -1,0 +1,70 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Vriksha developer sign-in and pilot inventory access for a standalone AWS account.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  DeveloperUserName:
+    Type: String
+    Default: vriksha-dev
+    AllowedPattern: '[A-Za-z0-9_+=,.@-]{1,64}'
+
+Resources:
+  DeveloperUser:
+    Type: AWS::IAM::User
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: The developer uses browser sign-in to obtain temporary credentials for Codex.
+        must:
+          - Set the console password and enroll MFA outside this stack.
+          - Keep the bootstrap identity limited to sign-in, account self-service, and inventory reads.
+    Properties:
+      UserName: !Ref DeveloperUserName
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/SignInLocalDevelopmentAccess
+      Policies:
+        - PolicyName: DeveloperSelfService
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ViewAccountSettings
+                Effect: Allow
+                Action:
+                  - iam:GetAccountPasswordPolicy
+                  - iam:ListVirtualMFADevices
+                Resource: '*'
+              - Sid: SetUpVirtualMfa
+                Effect: Allow
+                Action: iam:CreateVirtualMFADevice
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:mfa/${DeveloperUserName}-*
+              - Sid: ManageOwnSignIn
+                Effect: Allow
+                Action:
+                  - iam:ChangePassword
+                  - iam:EnableMFADevice
+                  - iam:GetMFADevice
+                  - iam:GetUser
+                  - iam:ListMFADevices
+                  - iam:ResyncMFADevice
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:user/${DeveloperUserName}
+        - PolicyName: PilotInventory
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ListRegionalEcsClusters
+                Effect: Allow
+                Action: ecs:ListClusters
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    aws:RequestedRegion: !Ref AWS::Region
+      Tags:
+        - Key: Project
+          Value: vriksha
+
+Outputs:
+  DeveloperUserName:
+    Description: IAM user to use for browser sign-in.
+    Value: !Ref DeveloperUser

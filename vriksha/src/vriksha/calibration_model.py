@@ -1,5 +1,6 @@
 """Bind calibration to an automatic bundle or an explicit supplied-crop model."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -24,6 +25,18 @@ def resolve_model(bundle, references, spec_path=None):
         }
     spec_path = Path(spec_path)
     spec = json.loads(spec_path.read_text())
+    from .tomato_policy import RECIPE as TOMATO_RECIPE, implementation_hashes
+
+    if spec.get("recipe") == TOMATO_RECIPE:
+        if spec.get("bundle_sha256") != teacher_hash:
+            raise ValueError("Tomato specification differs from its DINOv3 bundle")
+        runtime = implementation_hashes()
+        return {
+            "mode": TOMATO_RECIPE,
+            "model_sha256": hashlib.sha256(json.dumps([teacher_hash, runtime], sort_keys=True).encode()).hexdigest(),
+            "artifact_inputs": {str(spec_path.resolve()): file_sha256(spec_path)},
+            "implementation_inputs": {str(Path(__file__).with_name(name).resolve()): digest for name, digest in runtime.items()},
+        }
     if spec.get("recipe") != RECIPE or spec.get("teacher_sha256") != teacher_hash:
         raise ValueError("Research model specification differs from its teacher")
     artifacts = spec["artifact_inputs"]
@@ -71,7 +84,7 @@ def observed_crops(rows, mode):
         origin, crop = row["crop_input_origin"], row.get("supplied_crop", "")
         if origin == "not_used" and not crop:
             hints.append(None)
-        elif mode == "supplied_crop" and origin == "observed_user" and crop in CROPS:
+        elif mode != "automatic" and origin == "observed_user" and crop in CROPS:
             hints.append(crop)
         else:
             raise ValueError(

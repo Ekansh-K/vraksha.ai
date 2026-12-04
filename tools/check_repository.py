@@ -46,6 +46,26 @@ PRIVATE_SUFFIXES = {
     ".tif",
     ".tiff",
 }
+# Allow the synthetic leaf guide and generated crop cards by exact hash.
+# Dataset photos stay excluded.
+REVIEWED_IMAGE_ASSETS = {
+    "android/app/src/main/res/drawable-nodpi/leaf_guide.jpg":
+        "7fb3fb5c425f868b7c60b89dcdbd7528ffac7873aa7e8bb3ffc86a8c6c550637",
+    "android/app/src/main/res/drawable-nodpi/crop_tomato.webp":
+        "56668858fbe2efcbb715f87d224b3f086b1b3c4f02f3f86c1f055c03b779c200",
+    "android/app/src/main/res/drawable-nodpi/crop_potato.webp":
+        "4c466c5a00eb913f0339559d160a306d698e93a96f43c9b13d3ff2fd49e30a42",
+    "android/app/src/main/res/drawable-nodpi/crop_maize.webp":
+        "74cf55fa248546e6c1f8fa0d366d1b1077fa4166e905cb407c7eb20e3080eb22",
+    "android/app/src/main/res/drawable-nodpi/crop_pepper.webp":
+        "b8ab257c5a60c9c8e7e97ed4304b02398248000a9f5f0682f185f9382a5f9fd9",
+    "android/app/src/main/res/drawable-nodpi/crop_rice.webp":
+        "282e5c88e6778ab458a7b6707f3608c71ddf01bba9c8c9669b9d40da9536a2dd",
+    "android/app/src/main/res/drawable-nodpi/crop_chilli.webp":
+        "4cb2a893393f626d5eae78e97e079bc2beace2f69ddbd46da964f8581db6ec38",
+    "android/app/src/main/res/drawable-nodpi/crop_cassava.webp":
+        "8e22badd2e7d3c7eb3537684712180df760986abb33dec447a30f382b6110366",
+}
 SECRETS = [
     re.compile(rb"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
     re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{30,}\b"),
@@ -108,8 +128,13 @@ def main():
             reasons.append("cache or nested repository")
         if path.is_symlink() or not path.is_file():
             reasons.append("symlink, nested repository or non-file")
+        asset_hash = REVIEWED_IMAGE_ASSETS.get(relative.as_posix())
+        reviewed_asset = (
+            asset_hash and path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_FILE_BYTES
+            and hashlib.sha256(path.read_bytes()).hexdigest() == asset_hash
+        )
         if (
-            path.suffix.lower() in PRIVATE_SUFFIXES
+            path.suffix.lower() in PRIVATE_SUFFIXES and not reviewed_asset
             or path.name.startswith(".env")
             and path.name != ".env.example"
         ):

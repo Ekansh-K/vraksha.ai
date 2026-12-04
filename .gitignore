@@ -24,7 +24,51 @@
 **/*.egg-info/
 **/build/
 **/dist/
+/android/.gradle/
+/android/.kotlin/
+/android/local.properties
 /archive/notebooks/output/
+/design/
+/submission/
+
+# Installed agent tools, machine configuration and local work history.
+/.agents/skills/
+/.codex/
+/PROJECT_STATUS.md
+/Template - Report - AI-DS.docx
+
+# Additional development caches and dependency installs.
+**/node_modules/
+**/.mypy_cache/
+**/.tox/
+**/.nox/
+**/.coverage
+**/.coverage.*
+**/htmlcov/
+**/.idea/
+*.py[cod]
+
+# Android packages and signing material. Keep Gradle wrapper files in Git.
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Local logs, temporary files and operating-system metadata.
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # Model weights, feature caches and downloaded archives belong in local storage.
 *.pt
@@ -36,6 +80,11 @@
 *.pickle
 *.onnx
 *.tflite
+*.safetensors
+*.ckpt
+*.h5
+*.hdf5
+*.gguf
 *.zip
 *.7z
 *.rar

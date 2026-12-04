@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">సహాయకుడు</string>
+    <string name="assistant_starter">ఫోటో ఎలా అప్‌లోడ్ చేయాలి?</string>
+    <string name="assistant_photo_help">%1$s నొక్కి మీ పంటను ఎంచుకోండి. %2$s లేదా %3$s నొక్కండి. ఫోటోను చూసి %4$s నొక్కండి.</string>
+    <string name="assistant_open_check">పంట పరీక్ష తెరవండి</string>
+    <string name="assistant_followup">ఈ ఫలితం గురించి అడగండి</string>
+    <string name="assistant_question">మీ ప్రశ్న</string>
+    <string name="assistant_send">పంపండి</string>
+    <string name="assistant_record">ప్రశ్నను రికార్డ్ చేయండి</string>
+    <string name="assistant_stop_recording">ఆపి పంపండి</string>
+    <string name="assistant_recording_time">రికార్డ్ అవుతోంది · %1$d/%2$d సెకన్లు</string>
+    <string name="assistant_recording_notice">మీ రికార్డింగ్‌ను టెక్స్ట్‌గా మార్చడానికి Sarvamకు పంపుతాము.</string>
+    <string name="assistant_continue">కొనసాగించండి</string>
+    <string name="assistant_cancel">రద్దు చేయండి</string>
+    <string name="assistant_mic_denied">మైక్ అనుమతి లేదు. Android సెట్టింగ్‌లలో అనుమతి ఇచ్చి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="assistant_mic_unavailable">మైక్ అందుబాటులో లేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="assistant_no_speech">మాటలు వినిపించలేదు. మైక్ నొక్కి మళ్లీ మాట్లాడండి.</string>
+    <string name="assistant_shorter_recording">చిన్న ప్రశ్న అడగండి.</string>
+    <string name="assistant_no_draft">దాచిన పరీక్ష లేదు. కొత్త పరీక్ష ప్రారంభించండి.</string>
+    <string name="assistant_listen">వినండి</string>
+    <string name="assistant_stop_audio">ఆడియో ఆపండి</string>
+    <string name="assistant_audio_error">ఆడియో ప్లే కాలేదు. మళ్లీ వినడానికి వినండి నొక్కండి.</string>
+    <string name="assistant_working">సమాధానం వస్తోంది…</string>
+    <string name="assistant_transcribing">మాటను టెక్స్ట్‌గా మారుస్తున్నాం…</string>
+    <string name="assistant_edit_transcript">రికార్డ్ చేసిన మాటలను సవరించండి</string>
+    <string name="assistant_code_title">సహాయకుడి పరీక్ష కోడ్</string>
+    <string name="assistant_code_label">పరీక్ష కోడ్</string>
+    <string name="assistant_invalid_code">పరీక్ష కోడ్ పని చేయలేదు. సరైన కోడ్ నమోదు చేయండి.</string>
+    <string name="assistant_expired_code">ఈ పరీక్ష కోడ్ గడువు ముగిసింది. కొత్త కోడ్ నమోదు చేయండి.</string>
+    <string name="assistant_limit">ఈ పని కోసం పరీక్ష పరిమితి పూర్తయింది.</string>
+    <string name="assistant_credits">సహాయకుడి క్రెడిట్లు అయిపోయాయి. తర్వాత ప్రయత్నించండి.</string>
+    <string name="assistant_unavailable">సహాయకుడికి కనెక్ట్ కాలేదు. కాసేపటికి ప్రయత్నించండి.</string>
+    <string name="assistant_paused">ఈ పరీక్షలో ఆన్‌లైన్ సహాయకుడిని నిలిపివేశారు.</string>
+    <string-array name="assistant_crop_commands">
+        <item>పంట పరీక్ష తెరవండి</item>
+        <item>పంట పరీక్ష ప్రారంభించండి</item>
+        <item>పంట ఆరోగ్యాన్ని పరీక్షించండి</item>
+    </string-array>
+    <string-array name="assistant_resume_commands">
+        <item>నా చివరి పరీక్షను కొనసాగించండి</item>
+        <item>దాచిన పరీక్ష కొనసాగించండి</item>
+    </string-array>
+    <string-array name="assistant_language_commands">
+        <item>భాష మార్చండి</item>
+        <item>భాష సెట్టింగులను తెరవండి</item>
+    </string-array>
+</resources>

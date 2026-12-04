@@ -1,0 +1,5 @@
+<resources>
+    <string name="home_step_crop">உங்கள் பயிரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_step_photo">இலையின் படத்தைச் சேர்க்கவும்</string>
+    <string name="home_step_guidance">பராமரிப்பு வழிகாட்டலைப் பெறவும்</string>
+</resources>

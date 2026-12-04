@@ -214,6 +214,12 @@ class FusionEncoder(torch.nn.Module):
         return torch.cat([self.dino(images), self.resnet(images)], dim=1)
 
 
+def separate_token_blocks(tokens):
+    tokens = tokens.float()
+    normalize = torch.nn.functional.normalize
+    return torch.cat((normalize(tokens[:, 0], dim=1), normalize(tokens[:, 1:].mean(1), dim=1)), 1) / np.sqrt(2)
+
+
 def descriptor_features(features, descriptor):
     """Normalize each representation block before fitting or using a linear head."""
     normalize = torch.nn.functional.normalize

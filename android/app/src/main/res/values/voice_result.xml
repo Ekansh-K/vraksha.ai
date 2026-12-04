@@ -1,0 +1,4 @@
+<resources>
+<string name="voice_result_followup">If you have a question, tap the microphone and ask.</string>
+<string name="voice_care_intro">It looks like your plant may have %1$s. Here is how you can help it recover.</string>
+</resources>

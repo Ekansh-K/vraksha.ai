@@ -1,7 +1,7 @@
 """Select frozen-probe regularization using only original training groups."""
 
 import argparse
-import fcntl
+from .run_lock import lock_run
 import json
 import os
 import time
@@ -124,7 +124,7 @@ def head_selection(
     output.mkdir(parents=True, exist_ok=True)
     with (output / "study.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_run(lock)
         except BlockingIOError:
             raise ValueError("Preserve the active head-selection worker") from None
         try:

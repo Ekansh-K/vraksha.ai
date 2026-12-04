@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">സഹായി</string>
+    <string name="assistant_starter">ചിത്രം എങ്ങനെ അപ്‌ലോഡ് ചെയ്യാം?</string>
+    <string name="assistant_photo_help">%1$s അമർത്തി നിങ്ങളുടെ വിള തിരഞ്ഞെടുക്കുക. %2$s അല്ലെങ്കിൽ %3$s അമർത്തുക. ചിത്രം നോക്കിയ ശേഷം %4$s അമർത്തുക.</string>
+    <string name="assistant_open_check">വിള പരിശോധന തുറക്കുക</string>
+    <string name="assistant_followup">ഈ ഫലത്തെക്കുറിച്ച് ചോദിക്കുക</string>
+    <string name="assistant_question">നിങ്ങളുടെ ചോദ്യം</string>
+    <string name="assistant_send">അയയ്ക്കുക</string>
+    <string name="assistant_record">ചോദ്യം റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="assistant_stop_recording">നിർത്തി അയയ്ക്കുക</string>
+    <string name="assistant_recording_time">റെക്കോർഡ് ചെയ്യുന്നു · %1$d/%2$d സെക്കൻഡ്</string>
+    <string name="assistant_recording_notice">റെക്കോർഡിങ് എഴുത്താക്കി മാറ്റാൻ അത് Sarvam-ലേക്ക് അയയ്ക്കും.</string>
+    <string name="assistant_continue">തുടരുക</string>
+    <string name="assistant_cancel">റദ്ദാക്കുക</string>
+    <string name="assistant_mic_denied">മൈക്കിന് അനുമതിയില്ല. Android ക്രമീകരണങ്ങളിൽ അനുമതി നൽകി വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="assistant_mic_unavailable">മൈക്ക് ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="assistant_no_speech">സംസാരം കേട്ടില്ല. മൈക്ക് അമർത്തി വീണ്ടും സംസാരിക്കൂ.</string>
+    <string name="assistant_shorter_recording">ചെറിയ ചോദ്യം ചോദിക്കൂ.</string>
+    <string name="assistant_no_draft">സൂക്ഷിച്ച പരിശോധനയില്ല. പുതിയത് തുടങ്ങാം.</string>
+    <string name="assistant_listen">കേൾക്കുക</string>
+    <string name="assistant_stop_audio">ശബ്ദം നിർത്തുക</string>
+    <string name="assistant_audio_error">ശബ്ദം കേൾപ്പിക്കാനായില്ല. വീണ്ടും കേൾക്കുക അമർത്തുക.</string>
+    <string name="assistant_working">മറുപടി വരുന്നു…</string>
+    <string name="assistant_transcribing">സംസാരം എഴുത്താക്കി മാറ്റുന്നു…</string>
+    <string name="assistant_edit_transcript">എഴുതിയെടുത്ത ചോദ്യം തിരുത്തുക</string>
+    <string name="assistant_code_title">സഹായി പരീക്ഷണ കോഡ്</string>
+    <string name="assistant_code_label">പരീക്ഷണ കോഡ്</string>
+    <string name="assistant_invalid_code">പരീക്ഷണ കോഡ് പ്രവർത്തിച്ചില്ല. ശരിയായ കോഡ് നൽകുക.</string>
+    <string name="assistant_expired_code">ഈ പരീക്ഷണ കോഡിന്റെ കാലാവധി കഴിഞ്ഞു. പുതിയ കോഡ് നൽകുക.</string>
+    <string name="assistant_limit">ഈ പ്രവർത്തനത്തിനുള്ള പരീക്ഷണ പരിധി എത്തി.</string>
+    <string name="assistant_credits">സഹായിയുടെ ക്രെഡിറ്റുകൾ തീർന്നു. പിന്നീട് ശ്രമിക്കുക.</string>
+    <string name="assistant_unavailable">സഹായിയുമായി ബന്ധപ്പെടാനായില്ല. കുറച്ചു കഴിഞ്ഞ് ശ്രമിക്കുക.</string>
+    <string name="assistant_paused">ഈ പരീക്ഷണത്തിലെ ഓൺലൈൻ സഹായി താൽക്കാലികമായി നിർത്തിയിരിക്കുന്നു.</string>
+    <string-array name="assistant_crop_commands">
+        <item>വിള പരിശോധന തുറക്കുക</item>
+        <item>വിള പരിശോധന തുടങ്ങുക</item>
+        <item>വിളയുടെ ആരോഗ്യം പരിശോധിക്കുക</item>
+    </string-array>
+    <string-array name="assistant_resume_commands">
+        <item>എന്റെ അവസാന പരിശോധന തുടരുക</item>
+        <item>സൂക്ഷിച്ച പരിശോധന തുടരുക</item>
+    </string-array>
+    <string-array name="assistant_language_commands">
+        <item>ഭാഷ മാറ്റുക</item>
+        <item>ഭാഷാ ക്രമീകരണം തുറക്കുക</item>
+    </string-array>
+</resources>

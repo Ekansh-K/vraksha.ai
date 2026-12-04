@@ -1,0 +1,5 @@
+<resources>
+    <string name="home_step_crop">अपनी फसल चुनें</string>
+    <string name="home_step_photo">पत्ती की फोटो जोड़ें</string>
+    <string name="home_step_guidance">देखभाल की सलाह पाएँ</string>
+</resources>

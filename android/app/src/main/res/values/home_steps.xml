@@ -1,0 +1,5 @@
+<resources>
+    <string name="home_step_crop">Choose your crop</string>
+    <string name="home_step_photo">Add a leaf photo</string>
+    <string name="home_step_guidance">Get care guidance</string>
+</resources>

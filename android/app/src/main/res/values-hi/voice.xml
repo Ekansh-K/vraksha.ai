@@ -1,0 +1,22 @@
+<resources>
+    <string name="voice_title">आवाज़ से मदद</string>
+    <string name="voice_greeting">नमस्ते! मैं आपकी कैसे मदद करूँ? माइक दबाकर बताइए।</string>
+    <string name="voice_tap">बोलने के लिए दबाएँ</string>
+    <string name="voice_listening">सुन रही हूँ…</string>
+    <string name="voice_home_help">बताइए, कौन सी फसल जाँचनी है? मैं उसका फोटो पेज खोल सकती हूँ।</string>
+    <string name="voice_crop_help">आइए आपकी फसल की जाँच करें। यहाँ उसकी तस्वीर चुनें। हम संभावित समस्या और आगे क्या करें, यह समझने में मदद करेंगे।</string>
+    <string name="voice_photo_help">यहाँ प्रभावित पत्ती की साफ फोटो लें या चुनें, फिर फोटो जाँचें दबाएँ। हम संभावित समस्या और पौधे की देखभाल के उपाय बताएँगे।</string>
+    <string name="voice_upload_help">आइए आपके %1$s पौधे को देखें। यहाँ पत्ती की साफ फोटो लें या चुनें, फिर फोटो जाँचें दबाएँ। हम संभावित समस्या और देखभाल के उपाय बताएँगे।</string>
+    <string name="voice_frame_help">बॉक्स के कोनों को खींचकर एक पूरी पत्ती अंदर रखें। फिर फोटो जाँचें दबाएँ।</string>
+    <string name="voice_camera_help">फोन स्थिर रखें और पत्ती साफ दिखने तक पास जाएँ। गोल कैमरा बटन दबाकर फोटो लें।</string>
+    <string name="voice_checking_help">आपकी फोटो जाँची जा रही है। कृपया नतीजे का इंतज़ार करें।</string>
+    <string name="voice_resume_help">आपकी सहेजी गई फसल जाँच खुल रही है।</string>
+    <string name="voice_language_help">इस पेज पर अपनी पसंद की भाषा चुनें।</string>
+    <string name="voice_result_suggested">फोटो में %1$s की संभावना है। %2$s यह फोटो के आधार पर संभावित स्थिति है।</string>
+    <string name="voice_result_healthy">इस फोटो में पत्ती स्वस्थ दिखती है। नुकसान या बदलाव दिखे तो दूसरी पत्तियाँ भी जाँचें।</string>
+    <string name="voice_result_uncertain">इस फोटो से समस्या की पहचान पक्के तौर पर नहीं हो सकी। प्रभावित पत्ती की साफ फोटो लें। समस्या बनी रहे तो कृषि सलाहकार से पूछें।</string>
+    <string name="voice_result_retake">कृपया फिर फोटो लें। फोन स्थिर रखें और अच्छी रोशनी में एक पत्ती की साफ फोटो लें।</string>
+    <string name="voice_result_mismatch">फोटो चुनी हुई फसल से अलग हो सकती है। फसल का चुनाव जाँचें और उसकी पत्ती की साफ फोटो लें।</string>
+    <string name="voice_audio_failed">आवाज़ नहीं चल सकी। मीडिया की आवाज़ जाँचें और माइक दबाकर फिर कोशिश करें।</string>
+    <string-array name="voice_help_commands"><item>मदद</item><item>मेरी मदद करें</item><item>यहाँ क्या करना है</item><item>नतीजा सुनाओ</item><item>मेरा नतीजा बताओ</item><item>इस पेज का उपयोग कैसे करूँ</item></string-array>
+</resources>

@@ -8,10 +8,14 @@ from scipy.stats import beta
 
 from .calibration import _logits, acceptance_metrics, audit_calibration_roles
 from .training import summarize
+from .tomato_policy import (
+    RECIPE as TOMATO_RECIPE, allowed_rows, check_final_sites, check_review_approval,
+    implementation_hashes, photo_flags, supplementary_bounds,
+)
 
 
 def evaluate_frozen_policy(
-    rows, reference_rows, final_logits, labels, fitted, held_sources=()
+    rows, reference_rows, final_logits, labels, fitted, held_sources=(), eligible=None, usable=None,
 ):
     """Consume only final scores after a qualified separate selection result.
 
@@ -46,15 +50,22 @@ def evaluate_frozen_policy(
         [labels.index(r["label"]) if r["label"] in labels else -1 for r in selected]
     )
     probabilities = softmax(_logits(scores[mask]) / temperature, axis=1)
+    allowed = None
+    if eligible is not None or usable is not None:
+        check_final_sites(rows, reference_rows)
+        eligible, usable = photo_flags(eligible, usable, mask)
+        allowed = allowed_rows(probabilities, labels, eligible[mask])
     domains = np.array([r["source"] for r in selected])
     groups = np.array([r["capture_group"] for r in selected])
     by_source = {}
     for source in sorted(set(domains)):
         use = domains == source
         by_source[source] = acceptance_metrics(
-            probabilities[use], truth[use], labels, threshold
+            probabilities[use], truth[use], labels, threshold, None if allowed is None else allowed[use]
         )
     accepted = probabilities.max(1) >= threshold
+    if allowed is not None:
+        accepted &= allowed
     correct = probabilities.argmax(1) == truth
     group_results = {}
     source_names = sorted(set(domains))
@@ -85,7 +96,7 @@ def evaluate_frozen_policy(
             "bound_assumes_independent_representative_groups": True,
         }
     known = truth >= 0
-    return {
+    report = {
         "recipe": "frozen-policy-final-evaluation-v1",
         "temperature_used": temperature,
         "threshold_used": threshold,
@@ -93,7 +104,7 @@ def evaluate_frozen_policy(
         "threshold_reselected": False,
         "evaluated_final_rows": len(selected),
         "overall_acceptance": acceptance_metrics(
-            probabilities, truth, labels, threshold
+            probabilities, truth, labels, threshold, allowed
         ),
         "known_condition_classification": summarize(
             probabilities[known], truth[known], labels, threshold
@@ -108,6 +119,31 @@ def evaluate_frozen_policy(
         "candidate_promoted": False,
         "note": "Final fixed-policy evidence only. Per-image Wilson intervals and capture-group bounds have different assumptions. New final sources have no selection-cohort guarantee. Results do not prove northern India reliability or clinical/pathogen correctness. Any model/policy change informed by these results makes this an inspected regression cohort.",
     }
+    if allowed is not None:
+        bounds = supplementary_bounds(probabilities, truth, labels, groups, accepted)
+        targets = policy["targets"]
+        sites = np.array([r["site_id"].strip() for r in selected])
+        by_site = {}
+        for site in sorted(set(sites)):
+            use = sites == site
+            by_site[site] = {
+                "acceptance": acceptance_metrics(
+                    probabilities[use], truth[use], labels, threshold, allowed[use]
+                ),
+                "retake_rate": float((~usable[mask][use]).mean()),
+            }
+        report.update(
+            supplementary_bounds=bounds,
+            by_site=by_site,
+            photo_quality_rejections=int((~usable[mask]).sum()),
+            retake_rate=float((~usable[mask]).mean()),
+            tomato_qualified=all(test["passed"] for test in bounds.values()) and all(
+                source["accepted_groups"] >= targets["minimum_accepted_capture_groups_per_source"]
+                and source["fixed_policy_group_error_upper_bound"] <= targets["maximum_any_error_group_risk"]
+                for source in group_results.values()
+            ),
+        )
+    return report
 
 
 def main():
@@ -125,6 +161,7 @@ def main():
     parser.add_argument("--cohort", type=Path, required=True)
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--model-spec", type=Path)
+    parser.add_argument("--review-approval", type=Path)
     parser.add_argument("--reference-manifests", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -178,7 +215,7 @@ def main():
     bundle = torch.load(args.bundle, map_location="cpu", weights_only=True)
     rows = read_manifest(args.cohort)
     observed_crops(rows, model["mode"])
-    if args.model_spec:
+    if model["mode"] == "supplied_crop":
         head_arrays(
             model,
             file_sha256(args.bundle),
@@ -187,6 +224,21 @@ def main():
             bundle["state_dict"]["head.bias"].numpy(),
         )
     references = [r for path in args.reference_manifests for r in read_manifest(path)]
+    review_reference = None
+    if model["mode"] == TOMATO_RECIPE:
+        check_final_sites(rows, references)
+        review_reference = check_review_approval(args.review_approval, args.calibration_report)
+        sidecar_path = args.scores.with_suffix(args.scores.suffix + ".json")
+        sidecar = json.loads(sidecar_path.read_bytes())
+        if (
+            sidecar["stage"] != "final" or sidecar["score_archive_sha256"] != file_sha256(args.scores)
+            or sidecar["inputs"].get(str(args.review_approval.resolve())) != file_sha256(args.review_approval)
+            or sidecar["inputs"].get(str(args.calibration_report.resolve())) != file_sha256(args.calibration_report)
+        ):
+            raise ValueError("Final scores do not match the approved scoring run")
+        if args.output.resolve() in {args.review_approval.resolve(), sidecar_path.resolve()}:
+            raise ValueError("Do not overwrite reviewed final evidence")
+        paths.extend([args.review_approval, sidecar_path])
     with np.load(args.scores, allow_pickle=False) as archive:
         if (
             str(archive["model_sha256"]) != model["model_sha256"]
@@ -194,6 +246,7 @@ def main():
             or archive["sample_ids"].tolist() != [r["sample_id"] for r in rows]
         ):
             raise ValueError("Final scores differ from model, labels or cohort order")
+        eligibility = {} if review_reference is None else {"eligible": archive["eligible"], "usable": archive["usable"]}
         result = evaluate_frozen_policy(
             rows,
             references,
@@ -201,6 +254,7 @@ def main():
             bundle["labels"],
             frozen["research_calibration"],
             frozen["protected_whole_sources"],
+            **eligibility,
         )
     report = {
         "inputs": {str(p.resolve()): file_sha256(p) for p in paths},
@@ -208,6 +262,13 @@ def main():
         "scoring_model_sha256": model["model_sha256"],
         "scoring_mode": model["mode"],
     }
+    if review_reference:
+        report["tomato_release"] = {
+            "recipe": TOMATO_RECIPE, "qualified": result["tomato_qualified"],
+            "bundle_sha256": file_sha256(args.bundle), "labels": bundle["labels"],
+            "review_reference": review_reference, "implementation_sha256": implementation_hashes(),
+            "temperature": result["temperature_used"], "threshold": result["threshold_used"],
+        }
     if args.output.exists() and json.loads(args.output.read_text()) != report:
         raise ValueError(
             "Final evidence already exists with different inputs; preserve it"

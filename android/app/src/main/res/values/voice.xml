@@ -1,0 +1,22 @@
+<resources>
+    <string name="voice_title">Voice assistant</string>
+    <string name="voice_greeting">Hi! How can I help you? Tap the microphone and tell me.</string>
+    <string name="voice_tap">Tap to speak</string>
+    <string name="voice_listening">Listening…</string>
+    <string name="voice_home_help">Tell me which crop you want to check. I can open its photo page for you.</string>
+    <string name="voice_crop_help">Let us check your crop together. Choose its picture here, and we can help you understand the possible condition and what to do next.</string>
+    <string name="voice_photo_help">Take or upload a clear photo of one affected leaf here, then tap Check photo. We will suggest what may be affecting your plant and how you can help it recover.</string>
+    <string name="voice_upload_help">Let us take a closer look at your %1$s plant. Take or upload a clear leaf photo here, then tap Check photo. We will suggest the possible condition and what you can do to help.</string>
+    <string name="voice_frame_help">Drag the corners so one whole leaf is inside the box. Then tap Check photo.</string>
+    <string name="voice_camera_help">Keep your phone steady and move close enough to show one leaf clearly. Tap Capture photo to take the photo.</string>
+    <string name="voice_checking_help">Your photo is being checked. Please wait for the result.</string>
+    <string name="voice_resume_help">Opening your saved crop check.</string>
+    <string name="voice_language_help">Choose your preferred language on this page.</string>
+    <string name="voice_result_suggested">The photo suggests %1$s. %2$s This is a possible condition from the photo.</string>
+    <string name="voice_result_healthy">The leaf appears healthy in this photo. Check other leaves if you notice damage or changes.</string>
+    <string name="voice_result_uncertain">I could not identify a condition confidently from this photo. Take another clear photo of one affected leaf. Ask a local agricultural adviser if the problem continues.</string>
+    <string name="voice_result_retake">This photo needs another try. Keep the phone steady, use good light and take a clear photo of one leaf.</string>
+    <string name="voice_result_mismatch">The photo may not match the selected crop. Check the crop choice and take a clear photo of its leaf.</string>
+    <string name="voice_audio_failed">Audio could not play. Check the media volume and tap the microphone to try again.</string>
+    <string-array name="voice_help_commands"><item>help</item><item>help me</item><item>what do I do here</item><item>how do I use this page</item><item>read my result</item><item>tell me my result</item></string-array>
+</resources>
