@@ -1,8 +1,18 @@
-# Vraksha.ai
+# vriksha.ai
 
-CropCare is the research implementation in this repository. It classifies 19 leaf
-conditions across tomato, potato, maize and bell pepper. This is a research
-prototype, with no model approved for operational diagnosis.
+vriksha.ai classifies 19 leaf conditions across tomato, potato, maize and bell
+pepper. The Python package and command-line tool form the current research
+prototype. The farmer-facing mobile app is the intended end product. No model
+has been approved for operational diagnosis.
+
+See the [project checklist](PROJECT_STATUS.md) for completed work, open tasks,
+and what each release still needs.
+
+The private [Android pilot](android/README.md) supports offline photo capture and
+sends photo checks to the DINOv3-Small service. The guide covers the AWS pilot
+and local testing over USB.
+See the [field-photo pilot](vriksha/field-photo-pilot.md) for the crop and clarity
+comparisons.
 
 ## Choose how to work
 
@@ -23,13 +33,13 @@ The repository is private. These commands use Bash on Linux or macOS. On Windows
 use WSL for these commands.
 
 ```bash
-git clone https://github.com/Ekansh-K/vraksha.ai.git
-cd vraksha.ai
-python3.10 -m venv cropcare/.venv
-cropcare/.venv/bin/python -m pip install --upgrade pip
-cropcare/.venv/bin/python -m pip install -e './cropcare[baseline,foundation,dev]'
-cropcare/.venv/bin/python -m pytest cropcare/tests tools/tests -q
-cropcare/.venv/bin/cropcare --help
+git clone https://github.com/Ekansh-K/vraksha.ai.git vriksha.ai
+cd vriksha.ai
+python3.10 -m venv vriksha/.venv
+vriksha/.venv/bin/python -m pip install --upgrade pip
+vriksha/.venv/bin/python -m pip install -e './vriksha[baseline,foundation,dev]'
+vriksha/.venv/bin/python -m pytest vriksha/tests tools/tests -q
+vriksha/.venv/bin/vriksha --help
 ```
 
 Python 3.10 is the tested project environment. Keep an existing working environment
@@ -53,7 +63,7 @@ These are qualified sharing subsets, not every dataset or artifact used in past
 experiments. Protected evaluation data, quarantined candidates and sources with
 unresolved redistribution permission are excluded. The packages cannot reproduce
 the teacher's exact training collection. See the
-[asset registry](cropcare/public-assets.json) for hashes and verification status.
+[asset registry](vriksha/public-assets.json) for hashes and verification status.
 
 ## Download and verify assets locally
 
@@ -86,10 +96,10 @@ opening a new terminal, and run the following commands from the repository root.
 Skip this step if you only need prediction with an existing model.
 
 ```bash
-"$KAGGLE" datasets download -d ekanshkhullar/cropcare-plantvillage-19-development/2 -p cropcare/data/team/plantvillage --unzip
-"$KAGGLE" datasets download -d ekanshkhullar/cropcare-field-training-development/2 -p cropcare/data/team/field --unzip
-cropcare/.venv/bin/python tools/restore_public_data.py cropcare/data/team/plantvillage --output cropcare/artifacts/team/plantvillage-local.csv
-cropcare/.venv/bin/python tools/restore_public_data.py cropcare/data/team/field --output cropcare/artifacts/team/field-local.csv
+"$KAGGLE" datasets download -d ekanshkhullar/cropcare-plantvillage-19-development/2 -p vriksha/data/team/plantvillage --unzip
+"$KAGGLE" datasets download -d ekanshkhullar/cropcare-field-training-development/2 -p vriksha/data/team/field --unzip
+vriksha/.venv/bin/python tools/restore_public_data.py vriksha/data/team/plantvillage --output vriksha/artifacts/team/plantvillage-local.csv
+vriksha/.venv/bin/python tools/restore_public_data.py vriksha/data/team/field --output vriksha/artifacts/team/field-local.csv
 ```
 
 Each restore command must report `"verified": true`. The helper verifies package
@@ -106,8 +116,8 @@ Allow several GB for the downloaded and extracted images.
 ### Download models and try prediction
 
 ```bash
-"$KAGGLE" datasets download -d ekanshkhullar/cropcare-preserved-research-models/2 -p cropcare/artifacts/team/models --unzip
-cropcare/.venv/bin/cropcare predict --bundle cropcare/artifacts/team/models/teacher.pt --image /path/to/leaf.jpg
+"$KAGGLE" datasets download -d ekanshkhullar/cropcare-preserved-research-models/2 -p vriksha/artifacts/team/models --unzip
+vriksha/.venv/bin/vriksha predict --bundle vriksha/artifacts/team/models/teacher.pt --image /path/to/leaf.jpg
 ```
 
 Replace `/path/to/leaf.jpg` with an existing photograph. The preserved model's
@@ -127,7 +137,7 @@ your local clone:
 
 ```bash
 mkdir -p scratch
-git archive --format=zip --output=scratch/vraksha-ai-source.zip HEAD
+git archive --format=zip --output=scratch/vriksha-ai-source.zip HEAD
 ```
 
 Create a private Kaggle dataset from this source ZIP and attach it to a private
@@ -147,14 +157,14 @@ import sys
 roots = [
     p.parent.parent
     for p in Path("/kaggle/input").rglob("pyproject.toml")
-    if p.parent.name == "cropcare"
+    if p.parent.name == "vriksha"
     and (p.parent.parent / "tools/restore_public_data.py").is_file()
 ]
-assert len(roots) == 1, "Attach exactly one expanded Vraksha.ai source package"
-code = Path("/kaggle/working/vraksha.ai")
+assert len(roots) == 1, "Attach exactly one expanded vriksha.ai source package"
+code = Path("/kaggle/working/vriksha.ai")
 shutil.copytree(roots[0], code)
 subprocess.run(
-    [sys.executable, "-m", "pip", "install", "-e", f"{code}/cropcare[foundation,dev]"],
+    [sys.executable, "-m", "pip", "install", "-e", f"{code}/vriksha[foundation,dev]"],
     check=True,
 )
 ```
@@ -176,7 +186,7 @@ import subprocess
 import sys
 import kagglehub
 
-code = Path("/kaggle/working/vraksha.ai")
+code = Path("/kaggle/working/vriksha.ai")
 packages = {
     "plantvillage": "cropcare-plantvillage-19-development",
     "field": "cropcare-field-training-development",
@@ -186,7 +196,7 @@ for name, slug in packages.items():
     subprocess.run(
         [sys.executable, str(code / "tools/restore_public_data.py"), package,
          "--no-extract", "--output",
-         f"/kaggle/working/cropcare-manifests/{name}-local.csv"],
+         f"/kaggle/working/vriksha-manifests/{name}-local.csv"],
         check=True,
     )
 ```
@@ -222,17 +232,17 @@ not establish suitability for our data or intended field use.
 
 Use the generated manifests as inputs for a new study. Retain their `train` and
 `val` roles, labels, source attribution and duplicate groups. Choose a new output
-directory under `cropcare/artifacts` locally or `/kaggle/working` in a notebook.
+directory under `vriksha/artifacts` locally or `/kaggle/working` in a notebook.
 Do not overwrite historical studies or combine protected data with training data.
 
-The [training and evaluation guide](cropcare/README.md) documents commands and
-research requirements. Its examples run from `cropcare/`, while this README's
+The [training and evaluation guide](vriksha/README.md) documents commands and
+research requirements. Its examples run from `vriksha/`, while this README's
 local commands run from the repository root. Historical SVM notebooks in
 `archive/notebooks` are predecessors, not the current 19-condition pipeline.
 
-For further context, use the [data guide](cropcare/docs/data-layout.md),
-[model registry](cropcare/models.json), [condition reports](cropcare/reports/condition-summary.csv)
-and [research history](cropcare/docs/research-history.md). Current results are
+For further context, use the [data guide](vriksha/docs/data-layout.md),
+[model registry](vriksha/models.json), [condition reports](vriksha/reports/condition-summary.csv)
+and [research history](vriksha/docs/research-history.md). Current results are
 repeatedly inspected development evidence, not independent field reliability.
 
 Before committing changes, run:
@@ -243,6 +253,6 @@ git status --short
 ```
 
 The guard inspects files without committing or uploading them. Keep datasets in
-`cropcare/data`, models and experiment outputs in `cropcare/artifacts`, and temporary
+`vriksha/data`, models and experiment outputs in `vriksha/artifacts`, and temporary
 files in `scratch`. Those directories are ignored by Git. Never add them with
 `git add -f`.

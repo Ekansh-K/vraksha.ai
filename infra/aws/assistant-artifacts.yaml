@@ -1,0 +1,151 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private code storage and scoped release access for the Vriksha assistant.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  AssistantStackName:
+    Type: String
+    Default: vriksha-assistant-pilot
+    AllowedPattern: '[a-z][a-z0-9-]{1,63}'
+  DeveloperUserName:
+    Type: String
+    Default: vriksha-dev
+    AllowedPattern: '[A-Za-z0-9_+=,.@-]{1,64}'
+  AssistantRuntimeRoleArn:
+    Type: String
+    Default: ''
+    AllowedPattern: '(?:arn:[a-z-]+:iam::[0-9]{12}:role/[A-Za-z0-9_+=,.@/-]+)?'
+    Description: Runtime role output from the assistant stack after its first deployment.
+  AssistantHttpApiId:
+    Type: String
+    Default: ''
+    AllowedPattern: '[a-z0-9]*'
+    Description: Physical ID of the Api resource in the assistant stack.
+
+Rules:
+  RequireApiForReleaseAccess:
+    RuleCondition: !Not [!Equals [!Ref AssistantRuntimeRoleArn, '']]
+    Assertions:
+      - Assert: !Not [!Equals [!Ref AssistantHttpApiId, '']]
+        AssertDescription: Set AssistantHttpApiId when granting release access.
+
+Conditions:
+  GrantReleaseAccess: !Not [!Equals [!Ref AssistantRuntimeRoleArn, '']]
+
+Resources:
+  CodeBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Holds versioned Lambda ZIP packages in the assistant's Region.
+        must: [Keep the bucket private and use it only for assistant release code.]
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Project
+          Value: vriksha
+
+  CodeBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Requires HTTPS for code uploads and downloads.
+        must: [Apply the policy to the assistant bucket and its objects.]
+    Properties:
+      Bucket: !Ref CodeBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource: [!GetAtt CodeBucket.Arn, !Sub '${CodeBucket.Arn}/*']
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+
+  AssistantReleaseRole:
+    Type: AWS::IAM::Role
+    Condition: GrantReleaseAccess
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Lets the developer update and verify the assistant Lambda after administrator setup.
+        must: [Keep the role scoped to the assistant stack and its existing runtime role.]
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:user/${DeveloperUserName}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: AssistantRelease
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - cloudformation:DescribeStackEvents
+                  - cloudformation:DescribeStacks
+                  - cloudformation:GetTemplate
+                  - cloudformation:ListStackResources
+                  - cloudformation:UpdateStack
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/${AssistantStackName}/*
+              - Effect: Allow
+                Action: cloudformation:ValidateTemplate
+                Resource: '*'
+              - Effect: Allow
+                Action: [s3:GetObject, s3:GetObjectVersion, s3:PutObject]
+                Resource: !Sub '${CodeBucket.Arn}/assistant/*'
+              - Effect: Allow
+                Action:
+                  - lambda:GetFunction
+                  - lambda:GetFunctionConfiguration
+                  - lambda:ListTags
+                  - lambda:UpdateFunctionCode
+                  - lambda:UpdateFunctionConfiguration
+                Resource: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${AssistantStackName}
+              - Effect: Allow
+                Action: logs:FilterLogEvents
+                Resource: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${AssistantStackName}:*
+              - Effect: Allow
+                Action: apigateway:GET
+                Resource: !Sub arn:${AWS::Partition}:apigateway:${AWS::Region}::/apis/${AssistantHttpApiId}
+              - Effect: Allow
+                Action: iam:GetRole
+                Resource: !Ref AssistantRuntimeRoleArn
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource: !Ref AssistantRuntimeRoleArn
+                Condition:
+                  StringEquals:
+                    iam:PassedToService: lambda.amazonaws.com
+      Tags:
+        - Key: Project
+          Value: vriksha
+
+Outputs:
+  BucketName:
+    Value: !Ref CodeBucket
+  ReleaseRoleArn:
+    Condition: GrantReleaseAccess
+    Value: !GetAtt AssistantReleaseRole.Arn

@@ -24,7 +24,7 @@ def main():
     for name, digest in verification["outputs"].items():
         if sha(source / name) != digest:
             raise ValueError("Verify the local assessment before export")
-    destination = ROOT / "cropcare/reports"
+    destination = ROOT / "vriksha/reports"
     destination.mkdir(exist_ok=True)
     for name in [
         "condition-summary.csv",
@@ -136,7 +136,7 @@ def main():
             }
         )
     published = False
-    registry = ROOT / "cropcare/public-assets.json"
+    registry = ROOT / "vriksha/public-assets.json"
     if registry.exists():
         for asset in json.loads(registry.read_text()).get("packages", []):
             if asset.get("kind") != "models" or asset.get("status") != "verified":
@@ -146,7 +146,7 @@ def main():
                 if filename and asset["files"].get(filename, {}).get("sha256") == entry["sha256"]:
                     entry["public_download"] = {"dataset": asset["dataset"], "version": asset["version"], "file": filename, "url": asset["url"]}
                     published |= entry["name"] == "teacher"
-    (ROOT / "cropcare/models.json").write_text(
+    (ROOT / "vriksha/models.json").write_text(
         json.dumps(
             {"models": entries, "accepted_coverage": 0, "weights_published": published},
             indent=2,

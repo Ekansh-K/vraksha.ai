@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "path_base": "repository root",
+  "data_in_git": false,
+  "public_asset_registry": "vriksha/public-assets.json",
+  "role_authority": "Frozen manifests and source protocols; directory placement never changes admission or split roles",
+  "sources": [
+    {
+      "name": "PlantVillage",
+      "path": "cropcare/data/plantvillage",
+      "compatibility_path": "PlantVillage-Dataset",
+      "source": "https://github.com/spMohanty/PlantVillage-Dataset",
+      "role": "Controlled-image training/development under frozen manifests",
+      "note": "Supplied variants and old SVM exports are retained; derivatives do not become independent captures"
+    },
+    {
+      "name": "PlantDoc",
+      "path": "cropcare/data/plantdoc",
+      "source": "https://github.com/pratikkayal/PlantDoc-Dataset",
+      "revision": "5467f6012d78d1c446145d5f582da6096f852ae8",
+      "role": "Web-sourced training/development/publisher holdout under exact mappings and duplicate guards"
+    },
+    {
+      "name": "Imported field collections",
+      "path": "cropcare/data/field",
+      "manifests": ["cropcare/artifacts/disease-training.csv", "cropcare/artifacts/tomato-training.csv"],
+      "role": "Source/condition-specific imports; includes mixed provenance. Use manifest rows, not folder names, for roles"
+    },
+    {
+      "name": "PlantWild",
+      "path": "cropcare/data/plantwild_v2",
+      "manifest": "cropcare/artifacts/plantwild-evaluation.csv",
+      "source": "https://tqwei05.github.io/PlantWild/",
+      "role": "Protected inspected regression; no training or model selection"
+    },
+    {
+      "name": "CD&S reserved maize",
+      "path": "cropcare/data/field/cds",
+      "manifest": "cropcare/artifacts/cds-reserved.csv",
+      "source": "https://osf.io/s6ru5/",
+      "role": "Only reserved manifest rows are protected. Other files in this source tree have different frozen roles"
+    },
+    {
+      "name": "Potato research expansion",
+      "path": "cropcare/data/candidates/source-research",
+      "manifest": "cropcare/artifacts/potato-admission/research-training.csv",
+      "role": "Only explicitly admitted rows; source/day guards do not prove independent farms"
+    },
+    {
+      "name": "Prospective Digital Green holdout",
+      "path": "cropcare/data/candidates/source-research/digigreen",
+      "role": "Whole-source holdout, label/capture clarification pending; excluded from training/selection"
+    },
+    {
+      "name": "Other candidate source research",
+      "path": "cropcare/data/candidates/source-research",
+      "role": "Quarantined unless a separate frozen admission protocol explicitly qualifies rows"
+    },
+    {
+      "name": "Tomato TLID and South African maize intake",
+      "path": "cropcare/data/candidates/four-crop-intake",
+      "role": "Quarantined source-audit inputs; no predictions or new admissions from the audit"
+    }
+  ]
+}

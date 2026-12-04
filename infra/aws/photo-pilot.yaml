@@ -1,0 +1,117 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Vriksha photo checks, crop suggestions, and the private pilot.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  ImageDigest:
+    Type: String
+    AllowedPattern: 'sha256:[a-f0-9]{64}'
+  RuntimeRoleArn:
+    Type: String
+    AllowedPattern: 'arn:[a-z-]+:iam::[0-9]{12}:role/[A-Za-z0-9_+=,.@/-]+'
+  PilotTokenDigests:
+    Type: String
+    NoEcho: true
+    MaxLength: 3500
+  ResearchTokenDigests:
+    Type: String
+    NoEcho: true
+    Default: ''
+    MaxLength: 3500
+  ReservedConcurrency:
+    Type: Number
+    Default: -1
+    AllowedValues: [-1, 0, 1, 2, 4]
+  EnablePublicPhotoChecks:
+    Type: String
+    Default: '0'
+    AllowedValues: ['0', '1']
+  EnablePublicPredictions:
+    Type: String
+    Default: '0'
+    AllowedValues: ['0', '1']
+
+Conditions:
+  CapConcurrency: !Not [!Equals [!Ref ReservedConcurrency, '-1']]
+  SetResearchTokens: !Not [!Equals [!Ref ResearchTokenDigests, '']]
+  RunPublicPredictions: !Equals [!Ref EnablePublicPredictions, '1']
+
+Resources:
+  PhotoLogs:
+    Type: AWS::Logs::LogGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Keeps startup and invocation diagnostics for the pilot.
+        must:
+          - Keep photos and authorization headers out of logs.
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}
+      RetentionInDays: 7
+
+  PhotoFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: PhotoLogs
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Runs the photo checks and pinned crop classifiers through the Lambda Web Adapter.
+        must:
+          - Use the immutable digest of a tested AMD64 image.
+          - Enable public suggestions only with the pinned classifier bundle and tomato leaf detector.
+          - Pass only token hashes and expiry times to the function.
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      PackageType: Image
+      Architectures: [x86_64]
+      Role: !Ref RuntimeRoleArn
+      Code:
+        ImageUri: !Sub ${AWS::AccountId}.dkr.ecr.${AWS::Region}.${AWS::URLSuffix}/${AWS::StackName}@${ImageDigest}
+      MemorySize: 3008
+      Timeout: !If [RunPublicPredictions, 140, 90]
+      ReservedConcurrentExecutions: !If [CapConcurrency, !Ref ReservedConcurrency, !Ref AWS::NoValue]
+      Environment:
+        Variables:
+          VRIKSHA_PILOT_TOKEN_DIGESTS: !Ref PilotTokenDigests
+          VRIKSHA_RESEARCH_TOKEN_DIGESTS: !If [SetResearchTokens, !Ref ResearchTokenDigests, !Ref AWS::NoValue]
+          VRIKSHA_PUBLIC_PHOTO_CHECKS: !Ref EnablePublicPhotoChecks
+          VRIKSHA_PUBLIC_PREDICTIONS: !Ref EnablePublicPredictions
+          VRIKSHA_CPU_THREADS: '2'
+      Tags:
+        - Key: Project
+          Value: vriksha
+
+  PilotUrl:
+    Type: AWS::Lambda::Url
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Gives the Android app and private pilot an AWS-managed HTTPS hostname.
+        must:
+          - Keep bearer token checks enabled on the private routes.
+    Properties:
+      AuthType: NONE
+      TargetFunctionArn: !GetAtt PhotoFunction.Arn
+
+  AllowUrlInvocation:
+    Type: AWS::Lambda::Permission
+    DependsOn: PilotUrl
+    Properties:
+      Action: lambda:InvokeFunctionUrl
+      FunctionName: !Ref PhotoFunction
+      FunctionUrlAuthType: NONE
+      Principal: '*'
+
+  AllowInvocationThroughUrl:
+    Type: AWS::Lambda::Permission
+    DependsOn: PilotUrl
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PhotoFunction
+      InvokedViaFunctionUrl: true
+      Principal: '*'
+
+Outputs:
+  Endpoint:
+    Description: AWS-managed HTTPS base URL for the health and photo routes.
+    Value: !GetAtt PilotUrl.FunctionUrl

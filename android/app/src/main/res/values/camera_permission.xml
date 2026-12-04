@@ -1,0 +1,5 @@
+<resources>
+    <string name="camera_permission_title">Allow camera access</string>
+    <string name="camera_permission_blocked">Enable camera access for vriksha.ai to take a photo.</string>
+    <string name="camera_permission_open">Open permissions</string>
+</resources>

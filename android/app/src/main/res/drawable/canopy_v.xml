@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+ android:width="48dp" android:height="48dp" android:viewportWidth="128" android:viewportHeight="128">
+ <path android:fillColor="#00000000" android:strokeColor="@color/vriksha_sage_accent" android:strokeWidth="5"
+ android:strokeLineCap="round" android:strokeLineJoin="round"
+ android:pathData="M54,108 C52,101 51,96 53,87 C53,80 56,73 63,67 C75,51 91,45 101,34 M54,108 C53,92 48,76 46,60 C44,50 37,41 31,35 M49,86 C31,82 21,68 20,51 C19,36 19,27 10,19 C30,19 45,25 55,40 C49,46 46,52 46,60 M60,87 C92,86 116,66 117,40 C118,30 116,20 112,9 C106,26 90,26 75,34 C55,43 46,64 49,84" />
+</vector>

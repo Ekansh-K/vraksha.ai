@@ -1,4 +1,4 @@
-"""Verify a public CropCare package and write a new machine-local manifest."""
+"""Verify a public vriksha.ai package and write a new machine-local manifest."""
 
 import argparse
 import csv

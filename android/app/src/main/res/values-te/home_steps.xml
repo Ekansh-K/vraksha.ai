@@ -1,0 +1,5 @@
+<resources>
+    <string name="home_step_crop">మీ పంటను ఎంచుకోండి</string>
+    <string name="home_step_photo">ఆకు ఫోటో జోడించండి</string>
+    <string name="home_step_guidance">సంరక్షణ సలహా పొందండి</string>
+</resources>

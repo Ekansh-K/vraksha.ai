@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="assistant_title">सहायक</string>
+    <string name="assistant_starter">फोटो कैसे अपलोड करूँ?</string>
+    <string name="assistant_photo_help">%1$s पर टैप करें और अपनी फसल चुनें। %2$s या %3$s पर टैप करें। फोटो देखें और फिर %4$s पर टैप करें।</string>
+    <string name="assistant_open_check">फसल जाँच खोलें</string>
+    <string name="assistant_followup">इस नतीजे पर सवाल पूछें</string>
+    <string name="assistant_question">आपका सवाल</string>
+    <string name="assistant_send">भेजें</string>
+    <string name="assistant_record">सवाल रिकॉर्ड करें</string>
+    <string name="assistant_stop_recording">रोकें और भेजें</string>
+    <string name="assistant_recording_time">रिकॉर्ड हो रहा है · %1$d/%2$d सेकंड</string>
+    <string name="assistant_recording_notice">आपकी रिकॉर्डिंग को लिखित शब्दों में बदलने के लिए Sarvam को भेजा जाता है।</string>
+    <string name="assistant_continue">जारी रखें</string>
+    <string name="assistant_cancel">रद्द करें</string>
+    <string name="assistant_mic_denied">माइक की अनुमति बंद है। Android सेटिंग में अनुमति देकर फिर कोशिश करें।</string>
+    <string name="assistant_mic_unavailable">माइक उपलब्ध नहीं है। फिर कोशिश करें।</string>
+    <string name="assistant_no_speech">आवाज़ सुनाई नहीं दी। माइक दबाकर फिर बोलें।</string>
+    <string name="assistant_shorter_recording">कृपया छोटा सवाल पूछें।</string>
+    <string name="assistant_no_draft">कोई जाँच सहेजी नहीं गई है। नई जाँच शुरू करें।</string>
+    <string name="assistant_listen">सुनें</string>
+    <string name="assistant_stop_audio">ऑडियो रोकें</string>
+    <string name="assistant_audio_error">ऑडियो नहीं चला। फिर कोशिश करने के लिए सुनें पर टैप करें।</string>
+    <string name="assistant_working">जवाब आ रहा है…</string>
+    <string name="assistant_transcribing">बोली को लिख रहे हैं…</string>
+    <string name="assistant_edit_transcript">लिखे हुए सवाल को सुधारें</string>
+    <string name="assistant_code_title">सहायक का परीक्षण कोड</string>
+    <string name="assistant_code_label">परीक्षण कोड</string>
+    <string name="assistant_invalid_code">परीक्षण कोड काम नहीं आया। सही कोड डालें।</string>
+    <string name="assistant_expired_code">इस परीक्षण कोड की अवधि खत्म हो गई है। नया कोड डालें।</string>
+    <string name="assistant_limit">इस सुविधा की परीक्षण सीमा पूरी हो गई है।</string>
+    <string name="assistant_credits">सहायक के क्रेडिट खत्म हो गए हैं। बाद में कोशिश करें।</string>
+    <string name="assistant_unavailable">सहायक से कनेक्ट नहीं हो सका। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="assistant_paused">इस परीक्षण में ऑनलाइन सहायक बंद है।</string>
+    <string-array name="assistant_crop_commands">
+        <item>फसल जाँच खोलें</item>
+        <item>फसल जाँच शुरू करें</item>
+        <item>फसल की सेहत जाँचें</item>
+    </string-array>
+    <string-array name="assistant_resume_commands">
+        <item>मेरी पिछली जाँच जारी रखें</item>
+        <item>सहेजी जाँच जारी रखें</item>
+    </string-array>
+    <string-array name="assistant_language_commands">
+        <item>भाषा बदलें</item>
+        <item>भाषा की सेटिंग खोलें</item>
+    </string-array>
+</resources>

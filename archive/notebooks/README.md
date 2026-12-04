@@ -1,6 +1,6 @@
 # Historical SVM notebooks
 
-These are distinct predecessors of the current CropCare package:
+These are distinct predecessors of the current vriksha.ai package:
 
 - `tomato-svm.ipynb` targets ten tomato conditions.
 - `multicrop-svm.ipynb` targets 38 PlantVillage conditions across fourteen crops.

@@ -1,0 +1,5 @@
+<resources>
+    <string name="home_step_crop">നിങ്ങളുടെ വിള തിരഞ്ഞെടുക്കുക</string>
+    <string name="home_step_photo">ഇലയുടെ ചിത്രം ചേർക്കുക</string>
+    <string name="home_step_guidance">പരിചരണ നിർദേശങ്ങൾ നേടുക</string>
+</resources>

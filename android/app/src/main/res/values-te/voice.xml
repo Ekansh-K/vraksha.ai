@@ -1,0 +1,22 @@
+<resources>
+    <string name="voice_title">మాటలతో సహాయం</string>
+    <string name="voice_greeting">నమస్కారం! మీకు ఎలా సహాయం చేయగలను? మైక్ నొక్కి చెప్పండి.</string>
+    <string name="voice_tap">మాట్లాడటానికి నొక్కండి</string>
+    <string name="voice_listening">వింటున్నాను…</string>
+    <string name="voice_home_help">ఏ పంటను తనిఖీ చేయాలనుకుంటున్నారు? ఆ పంట ఫోటో పేజీని తెరవగలను.</string>
+    <string name="voice_crop_help">మీ పంటను కలిసి పరిశీలిద్దాం. ఇక్కడ దాని చిత్రాన్ని ఎంచుకోండి. సంభవించే సమస్యను, తర్వాత ఏం చేయాలో తెలుసుకోవడానికి సహాయపడతాం.</string>
+    <string name="voice_photo_help">ఇక్కడ దెబ్బతిన్న ఆకు స్పష్టమైన ఫోటో తీయండి లేదా ఎంచుకోండి. తర్వాత ఫోటో తనిఖీ నొక్కండి. సమస్య ఏమై ఉండవచ్చో, మొక్క కోలుకోవడానికి ఏం చేయాలో సూచిస్తాం.</string>
+    <string name="voice_upload_help">మీ %1$s మొక్కను పరిశీలిద్దాం. ఇక్కడ ఆకు స్పష్టమైన ఫోటో తీయండి లేదా ఎంచుకుని ఫోటో తనిఖీ నొక్కండి. సంభవించే సమస్యను, సంరక్షణ చర్యలను సూచిస్తాం.</string>
+    <string name="voice_frame_help">మూలలను లాగి ఒక పూర్తి ఆకును బాక్స్‌లో ఉంచండి. తర్వాత ఫోటో తనిఖీ చేయండి నొక్కండి.</string>
+    <string name="voice_camera_help">ఫోన్ కదలకుండా పట్టుకొని ఒక ఆకు స్పష్టంగా కనిపించేంత దగ్గరగా వెళ్లండి. గుండ్రని కెమెరా బటన్ నొక్కి ఫోటో తీయండి.</string>
+    <string name="voice_checking_help">మీ ఫోటో తనిఖీ జరుగుతోంది. ఫలితం వచ్చే వరకు వేచి ఉండండి.</string>
+    <string name="voice_resume_help">మీరు సేవ్ చేసిన పంట తనిఖీని తెరుస్తున్నాను.</string>
+    <string name="voice_language_help">ఈ పేజీలో మీకు నచ్చిన భాషను ఎంచుకోండి.</string>
+    <string name="voice_result_suggested">ఫోటోలో %1$s ఉండే అవకాశం ఉంది. %2$s ఇది ఫోటో ఆధారంగా ఒక సూచన మాత్రమే.</string>
+    <string name="voice_result_healthy">ఈ ఫోటోలో ఆకు ఆరోగ్యంగా కనిపిస్తోంది. నష్టం లేదా మార్పులు గమనిస్తే ఇతర ఆకులను కూడా తనిఖీ చేయండి.</string>
+    <string name="voice_result_uncertain">ఈ ఫోటోతో సమస్యను నమ్మకంగా గుర్తించలేకపోయాను. సమస్య ఉన్న ఒక ఆకు స్పష్టమైన ఫోటో తీయండి. సమస్య కొనసాగితే వ్యవసాయ సలహాదారుని అడగండి.</string>
+    <string name="voice_result_retake">మళ్లీ ఫోటో తీయండి. ఫోన్ కదలకుండా మంచి వెలుతురులో ఒక ఆకు స్పష్టమైన ఫోటో తీయండి.</string>
+    <string name="voice_result_mismatch">ఫోటో ఎంచుకున్న పంటకు చెందినది కాకపోవచ్చు. పంట ఎంపికను తనిఖీ చేసి ఆ ఆకు స్పష్టమైన ఫోటో తీయండి.</string>
+    <string name="voice_audio_failed">శబ్దం వినిపించలేదు. మీడియా వాల్యూమ్ చూసి మైక్ నొక్కి మళ్లీ ప్రయత్నించండి.</string>
+    <string-array name="voice_help_commands"><item>సహాయం</item><item>నాకు సహాయం చేయండి</item><item>ఇక్కడ ఏం చేయాలి</item><item>నా ఫలితం చెప్పండి</item><item>ఫలితం వినిపించండి</item><item>ఈ పేజీని ఎలా వాడాలి</item></string-array>
+</resources>
